@@ -37,10 +37,18 @@ def run(*cmd):
     subprocess.run(cmd, check=True)
 
 
+def chs(lba):
+    cylinder, remainder = divmod(lba, 255 * 63)
+    if cylinder > 1023:
+        return b"\xfe\xff\xff"
+    head, sector = divmod(remainder, 63)
+    return bytes((head, (sector + 1) | ((cylinder >> 2) & 0xc0),
+                  cylinder & 0xff))
+
+
 def mbr_entry(status, kind, start, count):
-    # LBA is authoritative. Saturated CHS fields avoid misleading legacy geometry.
-    return struct.pack("<B3sB3sII", status, b"\xfe\xff\xff",
-                       kind, b"\xfe\xff\xff", start, count)
+    return struct.pack("<B3sB3sII", status, chs(start),
+                       kind, chs(start + count - 1), start, count)
 
 
 def prepare(iso, output):
@@ -63,7 +71,20 @@ def prepare(iso, output):
         fat = t / "boot.fat"
         with fat.open("xb") as fp:
             fp.truncate(BOOT_SECTORS * SECTOR)
-        run("mformat", "-i", str(fat), "-F", "-v", "BOOT", "::")
+        run("mformat", "-i", str(fat), "-F", "-H", str(BOOT_START),
+            "-v", "BOOT", "::")
+        with fat.open("rb") as bp:
+            primary = bp.read(SECTOR)
+            if (struct.unpack_from("<H", primary, 11)[0] != SECTOR
+                    or struct.unpack_from("<I", primary, 28)[0] != BOOT_START
+                    or struct.unpack_from("<I", primary, 32)[0] != BOOT_SECTORS
+                    or primary[82:90] != b"FAT32   "
+                    or primary[510:512] != b"\x55\xaa"):
+                raise ValueError("FAT32 BPB disagrees with MBR")
+            backup_lba = struct.unpack_from("<H", primary, 50)[0]
+            bp.seek(backup_lba * SECTOR)
+            if bp.read(SECTOR) != primary:
+                raise ValueError("FAT32 backup boot sector mismatch")
         files = []
         # Explicitly omit macOS Finder metadata, not actual EFI boot assets.
         for p in sorted(boot.rglob("*")):
