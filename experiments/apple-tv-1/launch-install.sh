@@ -22,11 +22,13 @@ done
     exit 2
 }
 [[ ! -e "$session/atv-qmp.sock" && ! -e "$session/atv-qemu.pid" ]] || { echo "Session path already in use" >&2; exit 2; }
+boot_order=${HB_ATV_BOOT_ORDER:-dc}
+[[ "$boot_order" == dc || "$boot_order" == c ]] || { echo "Boot order must be dc (installer) or c (hard disk)" >&2; exit 2; }
 exec qemu-system-i386 -name Brassyn-ATV1-SP4 -enable-kvm -machine pc,usb=off \
     -cpu pentium3 -m 512 \
     -drive "file=$image,format=raw,if=ide,index=0" \
     -drive "file=$winiso,media=cdrom,readonly=on,if=ide,index=2" \
     -drive "file=$ntatv,media=cdrom,readonly=on,if=ide,index=3" \
-    -boot order=dc -device piix3-usb-uhci,id=uhci -vga std -nic none \
+    -boot "order=$boot_order" -device piix3-usb-uhci,id=uhci -vga std -nic none \
     -display none -monitor none -qmp "unix:$session/atv-qmp.sock,server=on,wait=off" \
     -pidfile "$session/atv-qemu.pid" -daemonize
