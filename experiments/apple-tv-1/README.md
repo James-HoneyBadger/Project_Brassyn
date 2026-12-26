@@ -7,7 +7,7 @@
 - NTATV v1.1 published utility ISO: verified SHA-256.
 - A fresh sparse 15 GiB raw image was constructed on the Debian test host. Primary partition 1 is reserved for Windows; partition 2 is a 64 MiB FAT32 BOOT volume containing the upstream EFI/FreeLoader files.
 - Verified the MBR entries, FAT32 payload hashes, exact partition readback, matching BPB hidden-sector offset, and backup FAT32 boot sector. QEMU recognizes the image as raw.
-- **Windows is NOT installed yet.** The first partition is blank. Native boot, device enumeration, graphics, and Brassyn compatibility are untested.
+- A separate install copy was made; an owner-provided English Windows 2000 Professional SP4 ISO was verified and attached read-only. Text-mode Setup recognized C: (15,295 MiB) and D: (64 MiB FAT32 BOOT), formatted C: to NTFS, copied files and rebooted. An original VM-only MBR chainloader fixed the blank MBR bootstrap while preserving the Windows disk signature and partition table. Graphical Setup is in progress; **Windows installation and NTATV guest-driver integration are not yet complete.** Native Apple TV boot and physical device support remain untested.
 - No original Apple TV disk, USB rescue stick, or physical block device was written. The source-only branch contains no Microsoft media, acquired binaries, or disk image.
 
 ## Prerequisites
@@ -36,11 +36,26 @@ python3 experiments/apple-tv-1/prepare-image.py \
 
 The script refuses an existing output and checks the pinned ISO, copies the upstream BOOT files (omitting Finder metadata), verifies each file read back from FAT32, and validates the FAT32 BPB and its backup sector, and reads back the MBR/partition from the final image. This is a staging layout, not a flashable Windows installation: an MBR boot code and Windows filesystem are still needed. Partition 1 starts at LBA 2048; partition 2 starts at LBA 31326208. Both are primary partitions.
 
-## Phase 2: install a stock baseline (pending)
+## Phase 2: install a stock baseline (in progress)
 
 Follow the upstream [NTATV guide](https://distrohopper39b.com/ntatv/guide.html), using the same v1.1 media throughout. Preserve the staged image and work on a **copy**. In the VM, use ACPI/IDE and a UHCI controller, and no network. Install Windows to the first partition only, preserving the BOOT partition. If Setup changes the partition table, revalidate it against the intended layout before proceeding. Set a local administrator password and disable automatic login to make initial USB enumeration more reliable. Use the source media supplied by the owner; do not fetch or distribute operating system or key material.
 
 The updated upstream guide supports QEMU for Windows 2000; if Setup stalls, use its `-win2k-hack` troubleshooting guidance. If using VirtualBox instead, follow the specific Windows 2000 HAL procedure (HALAACPI, not HALACPI) in the upstream guide.
+
+### Acer installer procedure
+
+Use a private copy of the stage image and the licensed local Windows media. Launch with
+`bash launch-install.sh /path/to/windows2000-ntatv-v1.1-INSTALL.img /path/to/windows2000.iso /path/to/ntatv_drivers_and_utils-1.1-v2.iso /path/to/work/logs`.
+This keeps the virtual network disabled and both CD images read-only. The installer starts from CD when a key is pressed at the SeaBIOS prompt. QMP is a local Unix socket rather than a network service. The helper `vmctl.py` can be copied into the private work directory above `logs/` to send ordinary setup keystrokes, inspect status and capture the guest frame. Never supply passwords or license keys on process command lines.
+
+On this prepartitioned layout, Windows 2000 Setup installed a valid NTFS volume bootstrap but left the first 440 bytes of the MBR blank. After text-mode Setup completed and the VM was stopped, the following remedied the **BIOS VM** boot only:
+
+```sh
+nasm -f bin bios-stage0.asm -o bios-stage0.bin
+python3 apply-vm-mbr.py /path/to/windows2000-ntatv-v1.1-INSTALL.img bios-stage0.bin
+```
+
+The patcher refuses a nonblank MBR, verifies the expected geometry and NTFS VBR, backs up the original sector to a new file, and changes only bytes 0–439. Never run it against a physical drive. This exact repair successfully reached Windows 2000 graphical Setup. Relaunch with `HB_ATV_BOOT_ORDER=c` to boot from the hard disk directly; remove only a verified stale QMP socket after its VM is stopped. The small chainloader is not needed by Apple's firmware, which uses NTATV's EFI/FreeLoader path.
 
 After setup:
 
