@@ -6,7 +6,7 @@
 
 - NTATV v1.1 published utility ISO: verified SHA-256.
 - A fresh sparse 15 GiB raw image was constructed on the Debian test host. Primary partition 1 is reserved for Windows; partition 2 is a 64 MiB FAT32 BOOT volume containing the upstream EFI/FreeLoader files.
-- Verified the MBR entries, FAT32 payload hashes, and exact partition readback. QEMU recognizes the image as raw.
+- Verified the MBR entries, FAT32 payload hashes, exact partition readback, matching BPB hidden-sector offset, and backup FAT32 boot sector. QEMU recognizes the image as raw.
 - **Windows is NOT installed yet.** The first partition is blank. Native boot, device enumeration, graphics, and Brassyn compatibility are untested.
 - No original Apple TV disk, USB rescue stick, or physical block device was written. The source-only branch contains no Microsoft media, acquired binaries, or disk image.
 
@@ -34,7 +34,7 @@ python3 experiments/apple-tv-1/prepare-image.py \
   work/images/windows2000-ntatv-v1.1-STAGED.img
 ```
 
-The script refuses an existing output and checks the pinned ISO, copies the upstream BOOT files (omitting Finder metadata), verifies each file read back from FAT32, and reads back the MBR/partition from the final image. This is a staging layout, not a flashable Windows installation: an MBR boot code and Windows filesystem are still needed. Partition 1 starts at LBA 2048; partition 2 starts at LBA 31326208. Both are primary partitions.
+The script refuses an existing output and checks the pinned ISO, copies the upstream BOOT files (omitting Finder metadata), verifies each file read back from FAT32, and validates the FAT32 BPB and its backup sector, and reads back the MBR/partition from the final image. This is a staging layout, not a flashable Windows installation: an MBR boot code and Windows filesystem are still needed. Partition 1 starts at LBA 2048; partition 2 starts at LBA 31326208. Both are primary partitions.
 
 ## Phase 2: install a stock baseline (pending)
 
