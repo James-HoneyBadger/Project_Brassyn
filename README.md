@@ -6,11 +6,15 @@
 
 [Project Wiki](https://github.com/James-HoneyBadger/Project_Brassyn/wiki) · [My Windows 2000 history](https://github.com/James-HoneyBadger/Project_Brassyn/wiki/History)
 
-My independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**.
+My independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**, formerly known as Operation Honey Bee.
+
+**What if 32-bit Windows 2000 Professional had continued to evolve?** I want to see how useful it can still be as a programming workstation, while keeping the original operating system and its applications intact. Local first, offline by default. No need to turn it into another operating system.
 
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
 
 ## Quick start
+
+You don't need to build or install anything to see what Brassyn does. If you're curious, start with the [SP7 showcase video](https://youtu.be/sG0MQ_wI6y8) or the [recorded test results](docs/sp7/QUALIFICATION.md). If you want to reproduce my lab, start with your own licensed SP4 media and the following steps. There is no ready-made Windows image to download.
 
 1. **Prepare the guest.** Start with your own licensed English Windows 2000 Professional SP4 installation in a disposable offline VM. Take a clean, powered-off snapshot. Follow my [SP5 reconstruction guide](docs/INSTALL.md) and its [external prerequisites](inputs/README.md).
 2. **Build the toolkit.** Obtain my [SP6 R6 developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) and build the two temporary driver-test files. Download the [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction), verify its published checksums, and obtain the five separately licensed input packages. Follow the [SP7 build guide](docs/sp7/INSTALL.md) on a modern Linux host.
@@ -42,7 +46,9 @@ My [SP5 installation guide](docs/INSTALL.md) and [qualification record](docs/sp5
 
 ## What is HB Brassyn?
 
-I'm a retired application developer who still enjoys tinkering with old computers. With HB Brassyn, I ask a simple question: how far can I extend Windows 2000 as a useful programming and experimentation environment without turning it into something else?
+I'm a retired client/server application developer who still enjoys tinkering with old computers. In 1981 I wrote a PILOT editor and interpreter for my father's KIM-1. Brassyn follows the same general idea as my other projects: keep old computing environments usable, and see what else they could have become.
+
+Brassyn is one of my [personal projects](https://github.com/James-HoneyBadger), alongside the operating systems, classic language tools and local-first applications in the wider [Honey Badger Universe](https://honeybadgeruniverse.com/). It is not an LLC product. Each project has its own scope, ownership and licensing.
 
 I start with a licensed Windows 2000 Professional SP4 installation, independently obtained community compatibility updates and BlackWingCat's extended kernel. I add my own compatibility research, small native utilities and a toolkit of separately licensed programming languages and Unix-style tools.
 
@@ -81,6 +87,10 @@ My [original native Win32 utilities](tools/hive/) and [earlier Phoenix prototype
 | SP7 | A practical offline development toolkit: Python, Perl, Lua, standalone JavaScript, Unix-style utilities and hardware API research | [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
 
 I use the SP numbers for my HB Brassyn research milestones, not Microsoft service packs. SP7 completes the original experimental toolkit milestone. SP6 remains a developer preview; neither is a production-grade operating system or a complete kernel replacement.
+
+### Where I'm going next
+
+SP8 is multimedia and web compatibility research; SP9 is planned for further application and hardware compatibility. SP10 is the planned golden release: an integrated offline workstation, followed by bug fixes and necessary corrections rather than an endless feature list. These are separate development milestones, not features of SP7. See the [roadmap](docs/ROADMAP.md) for planned work and the [status record](docs/STATUS.md) for recorded results.
 
 ## SP7: a programming toolbox for NT 5.0
 
@@ -152,7 +162,9 @@ I ran the combined SP7 smoke test on actual 32-bit Windows 2000 Professional in 
 
 *WordPad alongside the native Mandelbrot Explorer demonstration. I built the graphics demo separately to illustrate live Win32 applications; it is not part of the SP7 source package.*
 
-I also exercised the source build recipe successfully. Compiler-dependent binaries may differ from the original lab payload; I do not claim reproducibility or bit-identical output. I did not run a second guest test on the rebuilt media. No new functional testing was needed for the documentation-only update.
+I also exercised the source build recipe successfully. Compiler-dependent binaries may differ from the original lab payload; I do not claim reproducibility or bit-identical output. The rebuilt media was not subjected to a second guest test. I keep the host build results separate from guest execution results, and keep demonstrations separate from bundled features.
+
+If you're reproducing my lab, please record the source revision, input checksums, VM configuration and the final smoke-test log, including any failures. Restore a clean snapshot before retrying. A useful report doesn't need to be a long testing campaign.
 
 [Full SP7 qualification and serial log](docs/sp7/QUALIFICATION.md) · [SP5 reconstruction and results](docs/sp5/QUALIFICATION.md) · [Detailed research status](docs/STATUS.md) · [Research roadmap](docs/ROADMAP.md)
 
