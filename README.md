@@ -6,8 +6,6 @@
 
 [Project Wiki](https://github.com/James-HoneyBadger/Project_Brassyn/wiki) · [My Windows 2000 history](https://github.com/James-HoneyBadger/Project_Brassyn/wiki/History)
 
-**Forged in the millennium.**
-
 My independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**.
 
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
