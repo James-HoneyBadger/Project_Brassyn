@@ -1,6 +1,6 @@
 # HB Brassyn SP7: getting started
 
-SP7 is a free, independent, noncommercial historical computing experiment for 32-bit Windows 2000. The maintainer will never sell, monetize or commercialize HB Brassyn. The source licenses remain unchanged; see the [licensing inventory](../LICENSING.md). It is not a Microsoft service pack or a modern, secure operating system. Use an **offline virtual machine** and a spare copy of your disk image, not your daily computer.
+SP7 is part of my free, independent, noncommercial historical computing experiment for 32-bit Windows 2000. I will never sell, monetize or commercialize HB Brassyn. The source licenses remain unchanged; see the [licensing inventory](../LICENSING.md). It is not a Microsoft service pack or a modern, secure operating system. Use an **offline virtual machine** and a spare copy of your disk image, not your daily computer.
 
 ## 1. Get your VM ready
 

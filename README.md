@@ -4,31 +4,31 @@
 [![Release](https://img.shields.io/github/v/release/James-HoneyBadger/Project_Brassyn?include_prereleases)](https://github.com/James-HoneyBadger/Project_Brassyn/releases) [![License](https://img.shields.io/github/license/James-HoneyBadger/Project_Brassyn)](https://github.com/James-HoneyBadger/Project_Brassyn/blob/main/LICENSE-CC-BY-4.0)
 <!-- /hbu-portfolio-badges -->
 
-[Project Wiki](https://github.com/James-HoneyBadger/Project_Brassyn/wiki)
+[Project Wiki](https://github.com/James-HoneyBadger/Project_Brassyn/wiki) · [My Windows 2000 history](https://github.com/James-HoneyBadger/Project_Brassyn/wiki/History)
 
 **Forged in the millennium.**
 
-An independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**.
+My independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**.
 
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
 
 
-**[Watch the SP7 showcase on YouTube](https://youtu.be/sG0MQ_wI6y8)** · **[Download the SP7 video showcase (MP4, 8:30, 1080p)](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-Showcase.mp4)** — the direct MP4 download is ad-free; the showcase features actual offline Windows 2000 screen recordings featuring Lua terrain, standalone JavaScript, Python ray tracing, numerical models, fractals, image processing and GNU tools. The original demonstration programs were built separately for the showcase and are not bundled SP7 features. No account required.
+**[Watch the SP7 showcase on YouTube](https://youtu.be/sG0MQ_wI6y8)** · **[Download the SP7 video showcase (MP4, 8:30, 1080p)](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-Showcase.mp4)** — the direct MP4 download is ad-free; I recorded the showcase on actual offline Windows 2000, featuring Lua terrain, standalone JavaScript, Python ray tracing, numerical models, fractals, image processing and GNU tools. I built the original demonstration programs separately for the showcase; they are not bundled SP7 features. No account required.
 ![HB Brassyn desktop with the HB/3090 operator station, native Win32 Mandelbrot Explorer, file utility and system panel](docs/sp7/screenshots/desktop-applications.png)
 
 *HB Brassyn in action on December 24, 2026: live HB utilities and a native Win32 graphics demo running on Windows 2000.*
 
 ## What is HB Brassyn?
 
-I'm a retired application developer who still enjoys tinkering with old computers. HB Brassyn asks a simple question: how far can I extend Windows 2000 as a useful programming and experimentation environment without turning it into something else?
+I'm a retired application developer who still enjoys tinkering with old computers. With HB Brassyn, I ask a simple question: how far can I extend Windows 2000 as a useful programming and experimentation environment without turning it into something else?
 
-It starts with a licensed Windows 2000 Professional SP4 installation, independently obtained community compatibility updates and BlackWingCat's extended kernel. I add my own compatibility research, small native utilities and a toolkit of separately licensed programming languages and Unix-style tools.
+I start with a licensed Windows 2000 Professional SP4 installation, independently obtained community compatibility updates and BlackWingCat's extended kernel. I add my own compatibility research, small native utilities and a toolkit of separately licensed programming languages and Unix-style tools.
 
-**HB Brassyn is a personal hobby and historical preservation/research project. Brassyn itself will always remain free and noncommercial.** As its maintainer, I will never sell the project, charge for its source releases or documentation, offer paid editions or subscriptions, or provide paid support.
+**HB Brassyn is my personal hobby and historical preservation/research project. I will always keep it free and noncommercial.** I will never sell the project, charge for its source releases or documentation, offer paid editions or subscriptions, or provide paid support.
 
-Videos and other educational material about Brassyn are separate from the software project. They may earn YouTube advertising revenue or other platform-provided creator revenue. That does not commercialize Brassyn itself, change its licensing, or place any of the project's source, documentation or releases behind a paywall.
+I keep videos and other educational material about Brassyn separate from the software project. They may earn YouTube advertising revenue or other platform-provided creator revenue. That does not commercialize Brassyn itself, change its licensing, or place any of the project's source, documentation or releases behind a paywall.
 
-Brassyn is not a replacement Windows distribution, an official Microsoft service pack or an attempt to make an unsupported operating system safe for modern internet use.
+I do not intend Brassyn to be a replacement Windows distribution, an official Microsoft service pack or an attempt to make an unsupported operating system safe for modern internet use.
 
 ## What's available
 
@@ -38,7 +38,7 @@ Brassyn is not a replacement Windows distribution, an official Microsoft service
 | SP6 | Original Phoenix runtime and compatibility research, synchronization and clock prototypes, API inventory, diagnostics and temporary telemetry driver | [R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) |
 | SP7 | A practical offline development toolkit: Python, Perl, Lua, standalone JavaScript, Unix-style utilities and hardware API research | [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
 
-The SP numbers are HB Brassyn research milestones, not Microsoft service packs. SP7 completes the original experimental toolkit milestone. SP6 remains a developer preview; neither is a production-grade operating system or a complete kernel replacement.
+I use the SP numbers for my HB Brassyn research milestones, not Microsoft service packs. SP7 completes the original experimental toolkit milestone. SP6 remains a developer preview; neither is a production-grade operating system or a complete kernel replacement.
 
 ## SP7: a programming toolbox for NT 5.0
 
@@ -55,17 +55,17 @@ Duktape provides a standalone JavaScript API, **not a browser or a modern HTML e
 
 The GNU utility set is `cat`, `cut`, `diff`, `find`, `grep`, `head`, `ls`, `mkdir`, `mv`, `rm`, `sed`, `sort`, `tail`, `tee`, `tr`, `uniq`, `wc`, `xargs`, `gzip` and `tar`. Use explicit paths alongside native Windows commands rather than overwriting system utilities.
 
-These are historical, separately licensed tools selected for compatibility, not newly written ports of the languages themselves.
+I selected these historical, separately licensed tools for compatibility; I did not write new ports of the languages themselves.
 
 ## Other experiments worth exploring
 
-- **Native Win32 programming:** historical MSYS Bash, GCC 4.6.3 prerelease, GNU Make and nano 2.5.3 ran on Windows 2000. A native 32-bit executable was built from Bash and run from CMD.
-- **Multiple shells:** earlier demonstrations used native CMD, MSYS and separately installed Cygwin, with isolated search paths and a native launcher. See [tools and test notes](tools/hive/README.md), including the unresolved historical Cygwin installation error.
+- **Native Win32 programming:** I ran historical MSYS Bash, GCC 4.6.3 prerelease, GNU Make and nano 2.5.3 on Windows 2000. I built a native 32-bit executable from Bash and ran it from CMD.
+- **Multiple shells:** in earlier demonstrations I used native CMD, MSYS and separately installed Cygwin, with isolated search paths and a native launcher. See [tools and test notes](tools/hive/README.md), including the unresolved historical Cygwin installation error.
 - **Honey Bee desktop utilities:** file search, size ranking, verified copying, shell launcher, version reporting and a little simulated JES console called HB/3090. [Source and build instructions](tools/hive/).
-- **Git over COM1:** Git 1.7.9 on an offline guest cloned a repository using a serial relay to a Linux host that handled HTTPS. No guest network card required. [Serial relay experiment](tools/hive/serial-clone/).
+- **Git over COM1:** I cloned a repository with Git 1.7.9 on an offline guest using a serial relay to a Linux host that handled HTTPS. No guest network card required. [Serial relay experiment](tools/hive/serial-clone/).
 - **Phoenix prototypes:** app-local synchronization and monotonic clock APIs, along with native API inventory. [Historical source](extensions/README.md).
 
-These earlier demonstrations are separate from the SP7 installation. They are not bundled in its local toolkit ISO and are not claims that every GNU or Win32 application works.
+I keep these earlier demonstrations separate from the SP7 installation. I do not bundle them in its local toolkit ISO or claim that every GNU or Win32 application works.
 
 ## Getting started
 
@@ -89,9 +89,9 @@ In the guest, run `D:\SP7RUN.BAT` (adjust the CD drive letter if necessary) on a
 
 Follow the full instructions rather than installing onto a live or previously modified system. Do not redistribute the locally assembled ISO.
 
-## What was actually tested?
+## What did I actually test?
 
-The combined SP7 smoke test ran on actual 32-bit Windows 2000 Professional in an offline KVM guest hosted by the Acer Debian machine. The results were:
+I ran the combined SP7 smoke test on actual 32-bit Windows 2000 Professional in an offline KVM guest hosted by my Acer Debian machine. The results were:
 
 - Python installation, extraction and runtime assertions: **PASS**
 - GNU utilities: **20/20 PASS**
@@ -108,9 +108,9 @@ The combined SP7 smoke test ran on actual 32-bit Windows 2000 Professional in an
 
 ![Windows 2000 WordPad alongside a zoomed native Win32 Mandelbrot rendering](docs/sp7/screenshots/wordpad-fractal.png)
 
-*WordPad alongside the native Mandelbrot Explorer demonstration. The graphics demo was built separately to illustrate live Win32 applications; it is not part of the SP7 source package.*
+*WordPad alongside the native Mandelbrot Explorer demonstration. I built the graphics demo separately to illustrate live Win32 applications; it is not part of the SP7 source package.*
 
-The source build recipe was also exercised successfully. Compiler-dependent binaries may differ from the original lab payload; reproducibility and bit-identical output are not claimed. The rebuilt media was not given a second guest test. No new functional testing was needed for the documentation-only update.
+I also exercised the source build recipe successfully. Compiler-dependent binaries may differ from the original lab payload; I do not claim reproducibility or bit-identical output. I did not run a second guest test on the rebuilt media. No new functional testing was needed for the documentation-only update.
 
 [Full SP7 qualification and serial log](docs/sp7/QUALIFICATION.md) · [SP5 reconstruction and results](docs/sp5/QUALIFICATION.md) · [Detailed research status](docs/STATUS.md) · [Research roadmap](docs/ROADMAP.md)
 
@@ -125,7 +125,7 @@ Windows 2000 is long unsupported. Use a disposable offline VM, keep snapshots, a
 
 ## Licensing and distribution
 
-This is a **source-only project**. Its maintainer's noncommercial commitment is not an added restriction on existing open-source grants.
+I keep this a **source-only project**. My noncommercial commitment is not an added restriction on existing open-source grants.
 
 - Original public lab scripts, tests and independently authored SP7 source: scoped **MIT** grant.
 - Identified original historical Phoenix/SP6 source and the separate 67-file SP6 R6 source subset: **GPL-3.0-only**, as detailed in the inventory.
@@ -134,17 +134,17 @@ This is a **source-only project**. Its maintainer's noncommercial commitment is 
 
 See [NOTICE](NOTICE.md), the [file-level license and dependency inventory](docs/LICENSING.md), and [image provenance](docs/MEDIA-PROVENANCE.md).
 
-**No Microsoft Windows media, product keys, Microsoft binaries, BlackWingCat patch payloads, third-party installers, generated binary media or VM disk images are distributed.** Obtain authorized copies separately under the relevant terms. The SP7 ZIP is deliberately curated to actual SP7 source and documentation; the original release tag is retained as historical reference.
+**I do not distribute Microsoft Windows installation media images, product keys, Microsoft binaries, BlackWingCat patch payloads, third-party installers, generated binary media or VM disk images.** Obtain authorized copies separately under the relevant terms. The SP7 ZIP is deliberately curated to actual SP7 source and documentation; the original release tag is retained as historical reference.
 
 ## Community
 
-For informal discussion of this independent personal project, join the [Honey Badger Universe Discord](https://discord.gg/Vu2sq8WYbN) and visit `#project-brassyn`. GitHub remains the source of record for issues, code and releases; the community server does not change project ownership or licensing.
+For informal discussion of my independent personal project, join the [Honey Badger Universe Discord](https://discord.gg/Vu2sq8WYbN) and visit `#project-brassyn`. GitHub remains the source of record for issues, code and releases; the community server does not change project ownership or licensing.
 
 ## Acknowledgments
 
-HB Brassyn builds upon the work of the Windows 2000 preservation community. Thanks to [BlackWingCat](https://win2k.org/blog/category/english-version/), [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/), and the maintainers of the historical software and compatibility projects.
+I build upon the work of the Windows 2000 preservation community. My thanks go to [BlackWingCat](https://win2k.org/blog/category/english-version/), [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/), and the maintainers of the historical software and compatibility projects.
 
-Thanks also to the Python, Perl, Lua, Duktape, GNU, MinGW-w64, MSYS and Cygwin developers. Their work makes this experiment possible; HB Brassyn is independent of, and not endorsed by, Microsoft or the upstream projects.
+I also thank the Python, Perl, Lua, Duktape, GNU, MinGW-w64, MSYS and Cygwin developers. Their work makes this experiment possible; HB Brassyn is independent of, and not endorsed by, Microsoft or the upstream projects.
 
 ---
 

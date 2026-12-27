@@ -1,6 +1,6 @@
 # Licensing and provenance inventory
 
-HB Brassyn is a free, noncommercial historical computing experiment, not a commercial product. The maintainer will never sell, monetize, or commercialize it. This is a statement of intent, not a restriction on rights previously granted under any open-source or Creative Commons license. Windows and external components retain their own terms. An unsupported operating system is not thereby in the public domain.
+HB Brassyn is my free, noncommercial historical computing experiment, not a commercial product. I will never sell, monetize, or commercialize it. This is a statement of intent, not a restriction on rights previously granted under any open-source or Creative Commons license. Windows and external components retain their own terms. An unsupported operating system is not thereby in the public domain.
 
 ## Scope
 
@@ -27,7 +27,7 @@ The SP6 R6 archive's NOTICE grants GPL-3.0-only to the precise 67 source files i
 | `extensions/tests/clock_test.c` | `sp6/runtime/legacy/tests/clock_test.c` | GPL-3.0-only; historical variant |
 | `extensions/tests/sync_test.c` | `sp6/runtime/legacy/tests/sync_test.c` | GPL-3.0-only; historical variant |
 
-The four differences are documentation/title/link paths (README), relative output paths (build script), and startup banner strings (two tests). Public Git history traces the original synchronization research to c4fe17c (Dec 12), the original clock and API inventory to 58b47dd (Dec 12), and the project-name/banner edits to 55ef754 (Dec 14). The private lineage record identifies the owner's HB_Project_Phoenix research branch at d208a69; it credits the wider Windows 2000 community but does not identify copied third-party binary material in these files. Comparing the actual changes shows only local paths, wording and banners, not upstream software imports. Maintainer James Temple explicitly approved the additional historical-variant GPL-3.0-only grant on December 24, 2026. Existing SP6 grants are unaffected. The hash inventory below identifies the pre-correction public blobs; the documentation-only removal of image references in extensions/README.md is covered by the same approved grant. Revised extensions/README.md SHA-256: `5b0bac7b8589b32fa2bdc1bd4b819f98a68d835ce9eca4dd4d4ddd1a8af22181`.
+The four differences are documentation/title/link paths (README), relative output paths (build script), and startup banner strings (two tests). Public Git history traces the original synchronization research to c4fe17c (Dec 12), the original clock and API inventory to 58b47dd (Dec 12), and the project-name/banner edits to 55ef754 (Dec 14). The private lineage record identifies my HB_Project_Phoenix research branch at d208a69; it credits the wider Windows 2000 community but does not identify copied third-party binary material in these files. Comparing the actual changes shows only local paths, wording and banners, not upstream software imports. I explicitly approved the additional historical-variant GPL-3.0-only grant on December 24, 2026. Existing SP6 grants are unaffected. The hash inventory below identifies the pre-correction public blobs; the documentation-only removal of image references in extensions/README.md is covered by the same approved grant. Revised extensions/README.md SHA-256: `5b0bac7b8589b32fa2bdc1bd4b819f98a68d835ce9eca4dd4d4ddd1a8af22181`.
 
 ### Exact SHA-256 comparison
 
@@ -111,7 +111,7 @@ No generated SP7 ISO or guest image is approved for redistribution. A standalone
 
 ## Screenshots and artwork
 
-The five SP7 screenshots are unaltered captures from the maintainer's licensed Microsoft Windows 2000 Professional installation. They document the project in operation and are excluded from the MIT and CC BY grants. Microsoft retains its rights in Windows and its marks. HB Brassyn is an independent project. See [image inventory](MEDIA-PROVENANCE.md).
+The five SP7 screenshots are unaltered captures from my licensed Microsoft Windows 2000 Professional installation. They document the project in operation and are excluded from the MIT and CC BY grants. Microsoft retains its rights in Windows and its marks. HB Brassyn is an independent project. See [image inventory](MEDIA-PROVENANCE.md).
 
 The two artwork images are omitted, including the Reddit exchange with third-party comments and avatars; the plain-text complaint slogan remains. All 41 historical screenshots and the SP7 hardware-wizard opening screen are omitted from the proposed current tree and new curated distribution. The original files are preserved locally with SHA-256 hashes. Screenshots already contained in earlier tags or releases are historical facts, not newly licensed or cleared by this revision; no history rewriting is proposed.
 

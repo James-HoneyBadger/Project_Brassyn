@@ -43,4 +43,4 @@ This is hobbyist offline research on an unsupported OS. See [installation and li
 
 ### Screenshots
 
-These unaltered screenshots are laboratory documentation from the maintainer’s licensed Windows 2000 installation. They are excluded from the project source and documentation license grants.
+These unaltered screenshots are laboratory documentation from my licensed Windows 2000 installation. They are excluded from the project source and documentation license grants.
