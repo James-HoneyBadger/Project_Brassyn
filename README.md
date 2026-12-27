@@ -1,4 +1,4 @@
-# HB Brassyn
+# HB Brassyn — Windows 2000 Compatibility & Modernization Research
 
 <!-- hbu-portfolio-badges -->
 [![Release](https://img.shields.io/github/v/release/James-HoneyBadger/Project_Brassyn?include_prereleases)](https://github.com/James-HoneyBadger/Project_Brassyn/releases) [![License](https://img.shields.io/github/license/James-HoneyBadger/Project_Brassyn)](https://github.com/James-HoneyBadger/Project_Brassyn/blob/main/LICENSE-CC-BY-4.0)
@@ -10,6 +10,32 @@ My independent, noncommercial historical computing experiment for **Microsoft Wi
 
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
 
+## Quick start — what you need to know
+
+Here's how I'd approach a fresh installation of Brassyn. This is a one-minute overview of the process, not a one-minute installation.
+
+1. **Prepare the guest.** Start with your own licensed English Windows 2000 Professional SP4 installation in a disposable offline VM. Take a clean, powered-off snapshot. Follow my [SP5 reconstruction guide](docs/INSTALL.md) and its [external prerequisites](inputs/README.md).
+2. **Build the toolkit.** Obtain my [SP6 R6 developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) and build the two temporary driver-test files. Download the [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction), verify its published checksums, and obtain the five separately licensed input packages. Follow the [SP7 build guide](docs/sp7/INSTALL.md) on a modern Linux host.
+3. **Install and verify.** Build the local SP7 ISO, mount it in the offline guest, and run `D:\SP7RUN.BAT` as administrator (adjust the CD drive letter if necessary). Look for `SP7_COMBINED_EXIT=0`. If anything fails, keep the log and restore the snapshot rather than rerunning over a partially installed system.
+
+I distribute source, scripts and documentation, not a prebuilt Windows image or third-party installer pack. Read the full installation guides before making changes.
+
+### Tested system configuration
+
+This is the configuration I qualified for the SP5 reconstruction, which provides the starting point for SP7. It is **not a minimum hardware specification**.
+
+| Component | My tested SP5 configuration |
+| --- | --- |
+| Guest OS | Licensed English Windows 2000 Professional SP4, x86 (NT 5.0) |
+| Virtualization | Debian Linux, QEMU/KVM (i440fx) |
+| CPU | 1 virtual CPU |
+| RAM | 1 GiB |
+| Virtual disk | 12 GiB, IDE |
+| CD-ROM | IDE |
+| Graphics | Cirrus VGA |
+| Networking | No network adapter (offline) |
+
+My [SP5 installation guide](docs/INSTALL.md) and [qualification record](docs/sp5/QUALIFICATION.md) document this setup. I have not qualified installation directly over Windows 2000 RTM, earlier service packs, an existing modified installation, or arbitrary physical hardware. Do not mix this recipe with UURollup, USP5 or a different extended kernel.
 
 **[Watch the SP7 showcase on YouTube](https://youtu.be/sG0MQ_wI6y8)** · **[Download the SP7 video showcase (MP4, 8:30, 1080p)](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-Showcase.mp4)** — the direct MP4 download is ad-free; I recorded the showcase on actual offline Windows 2000, featuring Lua terrain, standalone JavaScript, Python ray tracing, numerical models, fractals, image processing and GNU tools. I built the original demonstration programs separately for the showcase; they are not bundled SP7 features. No account required.
 ![HB Brassyn desktop with the HB/3090 operator station, native Win32 Mandelbrot Explorer, file utility and system panel](docs/sp7/screenshots/desktop-applications.png)
@@ -27,6 +53,26 @@ I start with a licensed Windows 2000 Professional SP4 installation, independentl
 I keep videos and other educational material about Brassyn separate from the software project. They may earn YouTube advertising revenue or other platform-provided creator revenue. That does not commercialize Brassyn itself, change its licensing, or place any of the project's source, documentation or releases behind a paywall.
 
 I do not intend Brassyn to be a replacement Windows distribution, an official Microsoft service pack or an attempt to make an unsupported operating system safe for modern internet use.
+
+## How the pieces fit together
+
+I build on Windows 2000 rather than replace it. The diagram shows the published SP5–SP7 path, the separate SP6 research and where SP8 fits. The SP7 smoke test uses a temporary SP6 telemetry probe; SP6 is not a replacement kernel. This is a conceptual overview.
+
+```mermaid
+flowchart TD
+    A["Licensed Windows 2000 Professional SP4 (x86)"] --> B["SP5: compatibility updates and BlackWingCat extended kernel"]
+    B --> C["SP7: offline development toolkit"]
+    H["Modern Linux build host + separately obtained inputs"] --> I["Locally built SP7 ISO"]
+    I --> C
+    B -.-> D["SP6 R6: separate Phoenix runtime and driver research"]
+    D -.-> C
+    C --> E["Python, Perl, Lua and standalone JavaScript"]
+    C --> F["20 GNU-style command-line utilities"]
+    C --> G["Hardware API inventory and test utilities"]
+    B -.-> J["SP8 multimedia and web compatibility research (unreleased)"]
+```
+
+My [original native Win32 utilities](tools/hive/) and [earlier Phoenix prototypes](extensions/README.md) are separate research and demonstrations; they are not all bundled in the SP7 local ISO. SP8 is experimental and is not part of the published SP7 release.
 
 ## What's available
 
@@ -65,9 +111,9 @@ I selected these historical, separately licensed tools for compatibility; I did 
 
 I keep these earlier demonstrations separate from the SP7 installation. I do not bundle them in its local toolkit ISO or claim that every GNU or Win32 application works.
 
-## Getting started
+## Build and install — detailed steps
 
-You need a **licensed English Windows 2000 Professional SP4 installation**, an offline disposable VM with a clean snapshot, and a modern Linux build host.
+Follow the quick start above. You need a **licensed English Windows 2000 Professional SP4 installation**, an offline disposable VM with a clean snapshot, and a modern Linux build host.
 
 1. Obtain the SP5 source recipe and its separately supplied [prerequisites](inputs/README.md). Follow the [SP5 installation guide](docs/INSTALL.md) to establish the compatibility baseline.
 2. Download the [SP6 R6 source preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) and build its temporary telemetry driver and test utility using the included instructions.
