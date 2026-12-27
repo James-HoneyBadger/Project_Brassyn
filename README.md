@@ -10,9 +10,7 @@ My independent, noncommercial historical computing experiment for **Microsoft Wi
 
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
 
-## Quick start — what you need to know
-
-Here's how I'd approach a fresh installation of Brassyn. This is a one-minute overview of the process, not a one-minute installation.
+## Quick start
 
 1. **Prepare the guest.** Start with your own licensed English Windows 2000 Professional SP4 installation in a disposable offline VM. Take a clean, powered-off snapshot. Follow my [SP5 reconstruction guide](docs/INSTALL.md) and its [external prerequisites](inputs/README.md).
 2. **Build the toolkit.** Obtain my [SP6 R6 developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) and build the two temporary driver-test files. Download the [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction), verify its published checksums, and obtain the five separately licensed input packages. Follow the [SP7 build guide](docs/sp7/INSTALL.md) on a modern Linux host.
