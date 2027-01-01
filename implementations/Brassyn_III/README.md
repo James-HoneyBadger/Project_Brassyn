@@ -36,13 +36,23 @@ No Raspberry Pi OS, Linux host, remote desktop or host PC is required at runtime
 
 This is an experimental hobby project, not a production operating system or a supported modern Internet workstation.
 
-[Physical qualification record](docs/QUALIFICATION.md) · [Build notes](docs/BUILD.md) · [Roadmap](docs/ROADMAP.md) · [Upstream credits](docs/UPSTREAM.md)
+[Build and hardware qualification](docs/QUALIFICATION.md) · [Build notes](docs/BUILD.md) · [Roadmap](docs/ROADMAP.md) · [Upstream credits](docs/UPSTREAM.md)
+
+## Rebuild P10
+
+With the [build tools](docs/BUILD.md) installed, run this from the Project_Brassyn repository root.
+
+```sh
+bash implementations/Brassyn_III/scripts/build-p10.sh
+```
+
+Clean builds on macOS and Debian 13.5 under WSL2 produced identical SHA-256 checksums for all 19 output files. Both builds reproduced the exact 613,384-byte kernel in the developer preview. See the [test results and toolchain versions](docs/QUALIFICATION.md#reproducible-p10-builds).
 
 ## Source and distribution
 
-The Git repository is the source snapshot of the P10 engineering baseline; a separate downloadable firmware-and-source developer preview is available. It includes firmware, integration patches, synthetic guest probes and build/test scripts. The Git source tree does **not** contain Windows installation media, Windows binaries, product keys, private guest disks, BIOS or firmware binaries. A separate release provides the redistributable emulator and original diagnostic only. Supply your own lawfully obtained guest installation and build dependencies; use separate, disposable test media.
+This directory contains the P10 engineering sources and rebuild tools. It includes firmware, integration patches, synthetic guest probes and build/test scripts. The Git source tree does **not** contain Windows installation media, Windows binaries, product keys, private guest disks, BIOS or firmware binaries. A separate release provides the redistributable emulator and original diagnostic only. Supply your own lawfully obtained guest installation and build dependencies; use separate, disposable test media.
 
-**[Download the 0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview).** It includes the exact qualified ARM64 firmware, open-source BIOS, boot configuration, original synthetic HID test disk, setup instructions, corresponding-source archive and checksums. The Raspberry Pi DTB is fetched from the pinned official source by the setup helper. No Microsoft guest is included. The release ZIP and corresponding-source archive were downloaded from GitHub and checksum-verified. The overall release kit has not been physically retested and an independent clean-room build remains unqualified. Start with the [online installation guide](docs/INSTALL.md), or the included `INSTALL.md`.
+**[Download the 0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview).** It includes the exact qualified ARM64 firmware, open-source BIOS, boot configuration, original synthetic HID test disk, setup instructions, corresponding-source archive and checksums. The Raspberry Pi DTB is fetched from the pinned official source by the setup helper. No Microsoft guest is included. The release ZIP and corresponding-source archive were downloaded from GitHub and checksum-verified. The complete preview kit still awaits a physical retest. Start with the [online installation guide](docs/INSTALL.md), or the included `INSTALL.md`.
 
 ## Credits
 

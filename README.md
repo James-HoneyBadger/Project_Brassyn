@@ -7,7 +7,7 @@ A family of historical Windows computing research by James Temple, spanning orig
 | **Project:Brassyn** | Windows 2000 SP7 — x86 compatibility and offline programming toolkit | [SP7 source recipe](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
 | [Brassyn_AppleTV](implementations/Brassyn_AppleTV/) | Native Windows 2000 on Apple TV 1 | [Apple TV source preview](https://github.com/James-HoneyBadger/Brassyn_AppleTV/releases/tag/v0.1.0-preview); two-OS integration experimental |
 | [Brassyn_Jr](implementations/Brassyn_Jr/) | Windows 3.1 on ESP32 TTGO VGA32 | [Physical firmware and source preview](https://github.com/James-HoneyBadger/Brassyn_Jr/releases/tag/v0.1.0-preview) |
-| [Brassyn_III](implementations/Brassyn_III/) | Windows 2000 on Pi Zero 2 W, bare-metal ARM64 | [Physical desktop / firmware and source preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview) |
+| [Brassyn_III](implementations/Brassyn_III/) | Windows 2000 on Pi Zero 2 W, bare-metal ARM64 | [Rebuild P10 on macOS or Linux](implementations/Brassyn_III/docs/BUILD.md#one-command-p10-rebuild) · [Physical desktop / firmware and source preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview) |
 | [Brassyn_IV](implementations/Brassyn_IV/) | Windows 2000 on Pi 5, bare-metal ARM64 | P0 kernel and boot media built; physical qualification pending |
 | [Brassyn_V](implementations/Brassyn_V/) | Windows 7 on Raspberry Pi | Planned; no boot or release claimed |
 
