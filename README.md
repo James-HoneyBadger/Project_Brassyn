@@ -1,4 +1,6 @@
-# Operation Honey Bee
+# Operation Honey Bee — historical QA checkpoint
+
+> December 2026 development snapshot, preserved for the SP5 evidence gates. Current project information, downloads and qualification are on [Project Brassyn main](https://github.com/James-HoneyBadger/Project_Brassyn).
 
 Operation Honey Bee coordinates the Phoenix engineering effort, an attempt to develop a modernized 32-bit Windows 2000 through customizations built on top of existing unofficial patches and service packs.
 
@@ -10,7 +12,7 @@ The first milestone was running unmodified 32-bit CPython 3.7.9 on Windows 2000 
 
 ![Python qualification](docs/screenshots/python-ucrt-result.png)
 
-All public compatibility work is now coordinated here. The [campaign status](docs/STATUS.md) records SP5–SP10 progress, limitations and next qualification gates. The [SP5 qualification record](docs/sp5/QUALIFICATION.md) contains the independent baseline tests and installation evidence.
+This branch records the earlier public compatibility work. The [campaign status](docs/STATUS.md) records SP5–SP7 research at the time, limitations and next qualification gates. The [SP5 qualification record](docs/sp5/QUALIFICATION.md) contains the independent baseline tests and installation evidence.
 
 The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The newer Phoenix/OS runtime and engineering experiments remain in a separate private source repository pending release review.
 

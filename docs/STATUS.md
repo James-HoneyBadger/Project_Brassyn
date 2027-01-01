@@ -1,9 +1,8 @@
 # Operation Honey Bee — campaign status
 
-Updated 2026-12-13. This is the canonical public milestone index.
+Historical 2026-12-13 milestone index. For current releases and qualification, see [current status on main](https://github.com/James-HoneyBadger/Project_Brassyn/blob/main/docs/STATUS.md).
 Operation Honey Bee coordinates Phoenix/OS, not a Microsoft service pack.
-Current operational priority: finish SP5. Later workstreams are retained,
-not abandoned. Qualified media must remain immutable.
+At this checkpoint the operational priority was SP5. Qualified media must remain immutable.
 
 ## Repository boundaries
 
@@ -25,9 +24,6 @@ not abandoned. Qualified media must remain immutable.
 | SP5 | Nine prerequisite smoke tests; corrected IE6 QFE path; v3.0e registered; second clean boot; independent Python 6/6 twice | Selected versions and checkpoint recovery verified; pristine SP4 reconstruction, broader rollback and final release gates open |
 | SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 2 GiB UP guest; simulated recovery; hosted build CI | Real interruption, boot series, 24-hour endurance, security/licensing, pristine reference |
 | SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
-| SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
-| SP9 | Inherited process-local dispatch, arena memory, kernel telemetry and restricted process experiments | Kernel-level feasibility, memory and scheduling changes, isolation and measured scaling |
-| SP10 | Integration roadmap | Qualified SDK, servicing, applications, desktop and recovery integration |
 
 ## SP5 — public records
 
@@ -56,14 +52,12 @@ Original R6 remains a developer preview, not a released service pack.
 The engineering QA changes were merged and main build checks passed
 on 2026-12-13. Source and raw engineering evidence remain private.
 
-## SP7–SP10 — limitations
+## SP7 — limitations at this checkpoint
 
 SP7 HTML5 results used a separate obsolete browser, not an integrated
 new HTML engine. JavaScript is for trusted terminating scripts only.
 Lua and the selected utilities have only smoke-test evidence. Python
 and Perl extraction were not independently qualified in SP7.
-SP8 and SP9 capabilities are inherited prototypes and proposed
-architecture, not completed generations. SP10 is integration planning.
 
 ## Qualification policy
 
