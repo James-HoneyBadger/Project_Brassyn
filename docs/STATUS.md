@@ -1,28 +1,25 @@
 # HB Brassyn — campaign status
 
-Updated 2026-12-24. This is the canonical public milestone index for HB Brassyn, an independent Windows 2000 hobby project. SP5 through SP7 are project research milestones, not official Microsoft service packs.
+Updated 2027-01-01. This is the canonical public milestone index for HB Brassyn, an independent Windows 2000 hobby project. The SP labels are Brassyn research milestones, not official Microsoft service packs.
 
-SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) on December 19, 2026. SP5 remains the stable release; the [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) was published December 23 as a prerelease. SP7 is the final design milestone, with a source-only experimental toolkit and practical Acer Debian/KVM qualification. Qualified SP5 media and evidence remain immutable.
+The current [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) was published December 24, 2026. Its integrated offline toolkit passed the native NT 5.0 smoke test on Acer Debian/KVM. The [SP5 source recipe](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) is the compatibility baseline, and the [SP6 R6 preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) is separately documented runtime and driver research. All preserved baseline images and qualification evidence remain immutable.
 
 ## Repository boundaries
 
 - This repository: public compatibility research, staged installation
   recipe, SP5 test source and evidence, original historical native
   prototypes, roadmap and milestone status.
-- The private HB Brassyn development tree holds the SP6 runtime,
-  SDK, kernel experiments, security work, CI and SP7 prototypes
-  pending licensing and release review. This public index is a
-  milestone summary. Only the separately approved 67-file SP6 source subset and supporting documents have been published; private source outside this scope and media remain excluded.
+- The separately approved 67-file SP6 source subset and curated SP7 project source and documentation are available in their release archives. Other private engineering code, lab inputs, proprietary software, generated media and guest disks remain excluded.
 - The existing v0.1.0-alpha.1 tag is a historical Python compatibility
   preview. v0.1.0 is the SP5 source-only release; sp6-r6-dev-preview-20261223 is the separate SP6 prerelease.
-- Original public lab software and research documentation have scoped licenses; see [NOTICE.md](../NOTICE.md) and THIRD-PARTY.md. Inherited material remains under review.
+- Original public lab software and research documentation have scoped licenses; see [NOTICE.md](../NOTICE.md) and the [file-level inventory](LICENSING.md).
 
 ## Milestone register
 
 | Milestone | Recorded progress | Remaining qualification / development |
 | --- | --- | --- |
 | SP5 | Seven-stage offline reconstruction; native 9/9 on four runs; Python 6/6 twice; recovery and nine final checksum records verified | Released as v0.1.0; broader application compatibility and hardware prompts remain documented limitations |
-| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 500 resource rounds, 12/12 then 22/22 I/O checks on a test-only successor; focused offline install/reboot/recovery and representative native applications | Hosted package, lab-fixture compile and isolated 67-path source-only build passed December 22; all 82 engineering paths match the native-tested snapshot, including 67 source-release paths; [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) published December 23; commercial clearance is separate |
+| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 500 resource rounds, 12/12 then 22/22 I/O checks on a test-only successor; focused offline install/reboot/recovery and representative native applications | Hosted package, lab-fixture compile and isolated 67-path source-only build passed December 22; all 82 engineering paths match the native-tested snapshot, including 67 source-release paths; [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) published December 23 |
 | SP7 | Separate native tests: Python and Perl MSI/runtime checks, GNU 20/20, bounded JavaScript, Lua extended 8/8, hardware 14/14. Combined smoke test exit 0 including three telemetry driver lifecycle cycles. | [Installation guide](sp7/INSTALL.md) and [qualification](sp7/QUALIFICATION.md). Modern HTML engine integration and broad driver replacement are not included. |
 
 ## SP5 — public records
@@ -91,12 +88,12 @@ A later, separately identified local QA snapshot retained the earlier R6 enginee
 
 On December 22, the sealed SP5 checkpoint and all seven ancestors were located; all nine recorded baseline/media digests and 115 test-media manifest entries across five preserved runs matched. The checkpoint's QCOW2 structural check was clean. The distinct older CleanQA A/B chain remains unavailable after a further targeted engineering-archive search and is not substituted for the current baseline. An independent local backup and restoration exercise for the current chain completed on December 22. All nine recorded digests revalidated after restoration, each backing image and the independent flattened restoration passed structural checks, and virtual disk comparison reported identical contents. The restored standalone copy has no backing file. A functional guest boot from a fresh overlay of the restored copy remains pending; no boot or application result is inferred from disk checks. No additional guest was booted during this audit. On December 22 the exact expanded fixture was consolidated into a separate private QA branch, retaining the earlier reviewed candidate and adding a qualification register. Hosted cross-build/package checks passed on both branches; neither hosted run executes the lab-only fixture or the native guest.
 
-### Next qualification steps
+### December 22 engineering checkpoint (historical)
 
 - **December 22:** Hosted build/package CI passed for the earlier reviewed candidate and the consolidated test-only successor, including the R6 cross-build, package and PE-header validation, and separate sandbox packaging. The CI workflow does not execute the guest or lab-only tests; native evidence remains separately attributed.
 - The GPL-3.0-only grants I confirmed now cover 67 exact project-authored paths, including the ten inherited legacy dependencies. Eight historic files matched their original blobs; two were adapted. A subsequent private hosted job passed packaging, PE validation, sandbox compilation, lab-fixture compilation and an isolated allowlist-only build. An initial source-scope CI check failed due to container checkout ownership; a narrowly scoped correction passed the complete job. The full private repository, third-party inputs, licensed guest media and generated binaries are not covered by the source grant. The exact final QA candidate was compared against the native-tested engineering snapshot: all 82 engineering paths matched by blob and mode, including all 67 paths in the authorized source scope. The subsequent changes were CI, license and qualification documentation only. Existing native results therefore apply to the unchanged engineering source. The 67 source digests were checked and publication was authorized and completed December 23.
 - Keep SP5 unchanged. Perform additional focused offline guest and representative application checks only where candidate changes warrant them, rather than repeating passing evidence.
-- Update this public status and the roadmap when evidence changes. Additional source or commercial publication requires my separate approval.
+- Update the public status when evidence changes. Additional source publication requires my separate approval.
 
 ### December 23 publication and Acer checkpoint
 
@@ -104,16 +101,11 @@ On December 22, the sealed SP5 checkpoint and all seven ancestors were located; 
 - All source digests and ZIP integrity passed; GitHub's uploaded archive SHA-256 matched `55c0609fecd4fbb5f69775f40c977053e26fdced71e85caad69b1270ffce466a`.
 - Acer native SP6: installation and regression, 39 repeated suite passes plus three integrity checks, four simulated recovery groups, 22/22 I/O checks, 500 measured resource rounds with stable handles, reboot, sandbox and exit-status checks passed. These focused tests are not broad compatibility or security certification. The restored standalone SP5 backup guest boot remains pending; no new result is inferred.
 
-### Next engineering gates
+## SP7 — December 24 integrated qualification
 
-Acer native NT 5.0 hardware inventory passed 14/14, JavaScript assertions and limits passed, and Lua 5.5.1 extended assertions passed 8/8. Python 2.7.3 MSI extraction completed, but runtime start was blocked by missing MSVCR90.dll; a corrected full-MSI/CRT native retest is in progress. GNU/Perl, actual HTML engine, driver feasibility, integration and dependency licensing remain open. Complete SP7 native integration, exact-candidate packaging and the artifact-level redistribution audit. SP5 remains stable and commercial release requires separate approval.
+The earlier Python administrative extraction/runtime failure and unqualified Perl/GNU checks were intermediate findings. The subsequently completed native smoke test on an offline Windows 2000 Professional guest passed Python MSI installation and extraction, Perl extraction and runtime, GNU 20/20, standalone JavaScript, Lua 8/8, hardware inventory 14/14 and three temporary telemetry-driver lifecycle cycles. The final marker was `SP7_COMBINED_EXIT=0`. The rebuilt public ISO recipe also passed its host build; four locally compiled binary digests differed and the rebuilt ISO was not retested in a guest.
 
-## SP7 — limitations
-
-SP7 HTML5 results used a separate obsolete browser, not an integrated
-new HTML engine. JavaScript is for controlled offline research only. A new separate prototype introduces an allocation quota and bounded interpreter execution, with 13/13 independent Linux host fixtures passing and a successful NT 5.0 PE32 cross-build. The bounds are not a wall-clock guarantee or a security certification. Native JavaScript assertions and limits have since passed on Acer. A separate non-destructive NT 5.0 hardware inventory probe passed a strict cross-build, PE-header validation and 14 native checks; it does not yet establish driver compatibility or physical hardware support. The full SP7 scope remains required for release.
-Lua extended native assertions passed 8/8; selected GNU utilities retain historical smoke-test evidence. Python administrative extraction succeeded but its native runtime test failed; Perl remains unqualified.
-A separate SP7 PE inventory prototype passed 17 host tests following independent reproduction of two malformed import-address-table cases and a narrow file-backed bounds fix. This is not guest integration or a released browser. A separate experimental host evidence-integrity checker passed 16/16 synthetic tests for exact-candidate, evidence-kind, missing/failed/skipped gate, path and SHA-256 validation. It checks the integrity of recorded claims; it does not execute guest tests or establish release readiness.
+The source-only SP7 release and [installation guide](sp7/INSTALL.md) are published. See the [complete qualification record](sp7/QUALIFICATION.md). SP7 does not include a modern HTML engine, a comprehensive driver pack or a security boundary. The hardware probe is not broad device compatibility. Earlier separate PE inventory and evidence-integrity tests are research fixtures, not a claim of integrated driver or browser support.
 
 ## Qualification policy
 

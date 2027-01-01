@@ -1,9 +1,5 @@
 # HB Brassyn — Windows 2000 Compatibility & Modernization Research
 
-<!-- hbu-portfolio-badges -->
-[![Release](https://img.shields.io/github/v/release/James-HoneyBadger/Project_Brassyn?include_prereleases)](https://github.com/James-HoneyBadger/Project_Brassyn/releases) [![License](https://img.shields.io/github/license/James-HoneyBadger/Project_Brassyn)](https://github.com/James-HoneyBadger/Project_Brassyn/blob/main/LICENSE-CC-BY-4.0)
-<!-- /hbu-portfolio-badges -->
-
 [Project Wiki](https://github.com/James-HoneyBadger/Project_Brassyn/wiki) · [My Windows 2000 history](https://github.com/James-HoneyBadger/Project_Brassyn/wiki/History)
 
 My independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**, formerly known as Operation Honey Bee.
@@ -60,7 +56,7 @@ I do not intend Brassyn to be a replacement Windows distribution, an official Mi
 
 ## How the pieces fit together
 
-I build on Windows 2000 rather than replace it. The diagram shows the published SP5–SP7 path, the separate SP6 research and where SP8 fits. The SP7 smoke test uses a temporary SP6 telemetry probe; SP6 is not a replacement kernel. This is a conceptual overview.
+I build on Windows 2000 rather than replace it. The diagram shows the published SP5–SP7 path and separate SP6 research. The SP7 smoke test uses a temporary SP6 telemetry probe; SP6 is not a replacement kernel. This is a conceptual overview.
 
 ```mermaid
 flowchart TD
@@ -73,10 +69,9 @@ flowchart TD
     C --> E["Python, Perl, Lua and standalone JavaScript"]
     C --> F["20 GNU-style command-line utilities"]
     C --> G["Hardware API inventory and test utilities"]
-    B -.-> J["SP8 multimedia and web compatibility research (unreleased)"]
 ```
 
-My [original native Win32 utilities](tools/hive/) and [earlier Phoenix prototypes](extensions/README.md) are separate research and demonstrations; they are not all bundled in the SP7 local ISO. SP8 is experimental and is not part of the published SP7 release.
+My [original native Win32 utilities](tools/hive/) and [earlier Phoenix prototypes](extensions/README.md) are separate research and demonstrations; they are not all bundled in the SP7 local ISO.
 
 ## What's available
 
@@ -86,11 +81,9 @@ My [original native Win32 utilities](tools/hive/) and [earlier Phoenix prototype
 | SP6 | Original Phoenix runtime and compatibility research, synchronization and clock prototypes, API inventory, diagnostics and temporary telemetry driver | [R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) |
 | SP7 | A practical offline development toolkit: Python, Perl, Lua, standalone JavaScript, Unix-style utilities and hardware API research | [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
 
-I use the SP numbers for my HB Brassyn research milestones, not Microsoft service packs. SP7 completes the original experimental toolkit milestone. SP6 remains a developer preview; neither is a production-grade operating system or a complete kernel replacement.
+I use the SP numbers for my HB Brassyn research milestones, not Microsoft service packs. SP7 is the current published toolkit. SP6 remains a developer preview; neither is a production-grade operating system or a complete kernel replacement.
 
-### Where I'm going next
-
-SP8 is multimedia and web compatibility research; SP9 is planned for further application and hardware compatibility. SP10 is the planned golden release: an integrated offline workstation, followed by bug fixes and necessary corrections rather than an endless feature list. These are separate development milestones, not features of SP7. See the [roadmap](docs/ROADMAP.md) for planned work and the [status record](docs/STATUS.md) for recorded results.
+[Current status](docs/STATUS.md) · [Maintenance and qualification policy](docs/ROADMAP.md)
 
 ## SP7: a programming toolbox for NT 5.0
 
@@ -166,7 +159,7 @@ I also exercised the source build recipe successfully. Compiler-dependent binari
 
 If you're reproducing my lab, please record the source revision, input checksums, VM configuration and the final smoke-test log, including any failures. Restore a clean snapshot before retrying. A useful report doesn't need to be a long testing campaign.
 
-[Full SP7 qualification and serial log](docs/sp7/QUALIFICATION.md) · [SP5 reconstruction and results](docs/sp5/QUALIFICATION.md) · [Detailed research status](docs/STATUS.md) · [Research roadmap](docs/ROADMAP.md)
+[Full SP7 qualification and serial log](docs/sp7/QUALIFICATION.md) · [SP5 reconstruction and results](docs/sp5/QUALIFICATION.md) · [Detailed research status](docs/STATUS.md) · [Maintenance and qualification policy](docs/ROADMAP.md)
 
 ## Limitations and safety
 
