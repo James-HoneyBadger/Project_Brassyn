@@ -4,7 +4,7 @@ Engineering source baseline: `a2a774db6aa64aa176137811c4355a537c87133c` (P10). T
 
 P10 ARM64 kernel SHA-256, as independently verified against the pre-boot payload:
 `89a8e1ad92b52172c3f11d726d436ecc90f437bec09b64b5dfb3122c4df8e88e`.
-The kernel is not included in the Git source tree. The exact matching binary is included in the [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_AppleTVII/releases/tag/v0.1.0-preview). The release ZIP and corresponding-source archive were downloaded back from GitHub and checksum-verified January 1. This verifies artifact integrity; it is not a new physical qualification.
+The kernel is not included in the Git source tree. The exact matching binary is included in the [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview). The release ZIP and corresponding-source archive were downloaded back from GitHub and checksum-verified January 1. This verifies artifact integrity; it is not a new physical qualification.
 
 ## Physical Raspberry Pi Zero 2 W results
 

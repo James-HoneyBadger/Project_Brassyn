@@ -1,6 +1,6 @@
 # Engineering build notes
 
-The repository publishes source and the engineering scripts used to develop P0–P10. The [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_AppleTVII/releases/tag/v0.1.0-preview) includes the physically demonstrated P10 firmware, redistributable BIOS and boot components, a synthetic disk, and the separate corresponding-source archive. For the ready-made kit, follow the [installation guide](INSTALL.md). This document describes a source rebuild, not a requirement for trying the preview. The existing build scripts require pinned dependencies; the original full P10 dependency preparation and packaging sequence is not yet a one-command clean-room build.
+The repository publishes source and the engineering scripts used to develop P0–P10. The [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview) includes the physically demonstrated P10 firmware, redistributable BIOS and boot components, a synthetic disk, and the separate corresponding-source archive. For the ready-made kit, follow the [installation guide](INSTALL.md). This document describes a source rebuild, not a requirement for trying the preview. The existing build scripts require pinned dependencies; the original full P10 dependency preparation and packaging sequence is not yet a one-command clean-room build.
 
 ## Requirements
 

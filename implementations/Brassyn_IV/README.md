@@ -1,4 +1,4 @@
-# Brassyn_AppleTVV — Raspberry Pi 5 bare-metal x86 research
+# Brassyn_IV — Raspberry Pi 5 bare-metal x86 research
 
 Brassyn IV carries the bare-metal x86 approach of [Brassyn III](../Brassyn_III/) to Raspberry Pi 5. The intended guest is Windows 2000. Windows 7 research is separate in [Brassyn V](../Brassyn_V/).
 
