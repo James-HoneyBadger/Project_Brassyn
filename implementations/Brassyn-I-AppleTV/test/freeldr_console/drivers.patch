@@ -1,0 +1,187 @@
+--- a/src/input.cpp
++++ b/src/input.cpp
+@@ -38,6 +38,10 @@
+             continue;
+         }
+         switch (p[i]) {
++        #ifdef HB_FREELDR_MODULE
++        case 0x41: case 0x4a: case 0x4d: case 0x2a: case 0x2b:
++            key=Key(0x200u+p[i]);break;
++#endif
+         case 0x52: key = Key::up; break;
+         case 0x51: key = Key::down; break;
+         case 0x50: key = Key::left; break;
+--- a/src/uhci.cpp
++++ b/src/uhci.cpp
+@@ -1,5 +1,8 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ #include "uhci.hpp"
++#ifdef HB_DUAL_STOP
++#include "ehci.hpp"
++#endif
+ #include "hub.hpp"
+ #ifdef HB_BOOT_STORAGE_QEMU
+ #ifndef HB_BOOT_QEMU
+@@ -77,6 +80,7 @@
+     Root ports[2]{};
+ };
+ __attribute__((section(".data.usb"))) Controller hosts[MAX] = {};
++bool incomplete __attribute__((section(".data.usb"))) = false;
+ unsigned count __attribute__((section(".data.usb"))) = 0;
+ 
+ inline void barrier() { asm volatile("" ::: "memory"); }
+@@ -570,7 +574,7 @@
+ #ifdef HB_BOOT_HANDOFF_QEMU
+     status.handoff_research=true;
+ #endif
+-    count = 0;
++    count = 0; incomplete=false;
+ #ifdef HB_BOOT_QEMU
+     // PIIX3/PIIX4 emulator only, bus 0.
+     for (unsigned slot = 0; slot < 32 && count < MAX; ++slot)
+@@ -578,14 +582,18 @@
+             uint32_t pci = 0x80000000u | slot << 11 | fn << 8;
+             uint32_t id = readpci(pci, 0);
+             if ((id == 0x70208086u || id == 0x71128086u) &&
+-                (readpci(pci, 8) >> 8) == 0x0C0300u && enable(count, pci)) ++count;
++                (readpci(pci, 8) >> 8) == 0x0C0300u) {
++                if(enable(count,pci))++count; else incomplete=true;
++            }
+         }
+ #else
+     // Intel ICH7 Apple TV companion controllers only. No EHCI routing writes.
+     for (unsigned fn = 0; fn < 4; ++fn) {
+         uint32_t pci = 0x80000000u | 0x1Du << 11 | fn << 8;
+         if (readpci(pci, 0) == ((0x27C8u + fn) << 16 | 0x8086u) &&
+-            (readpci(pci, 8) >> 8) == 0x0C0300u && enable(count, pci)) ++count;
++            (readpci(pci, 8) >> 8) == 0x0C0300u) {
++            if(enable(count,pci))++count; else incomplete=true;
++        }
+     }
+ #endif
+     for (unsigned h = 0; h < count; ++h) {
+@@ -625,18 +633,38 @@
+     status_update(status);
+     return found;
+ }
+-#ifdef HB_BOOT_HANDOFF_QEMU
+-static bool quiesce(){
+-    bool safe=true;
++bool quiesce(){
++    bool safe=!incomplete && count!=0;
++    uint32_t saved=in32(0xcf8);
+     for(unsigned i=0;i<count;++i){
+         auto& host=hosts[i];
+-        if(host.active&&!stop(host))safe=false;
++        if(!host.active)safe=false;
++        if((readpci(host.pci,8)>>8)!=0x0c0300u ||
++           (readpci(host.pci,0x20)&~31u)!=host.io){
++            safe=false;
++            host.active=false;
++            continue;
++        }
++        out16(host.io+INTR,0);
++        if(!stop(host) || in16(host.io+INTR)!=0 ||
++           (in16(host.io+CMD)&RUN) || (in16(host.io+STS)&0x38u)!=HALTED)safe=false;
+         writepci16(host.pci,4,uint16_t(readpci(host.pci,4))&~4u);
+         if(readpci(host.pci,4)&4u)safe=false;
+         host.active=false;
+     }
++    out32(0xcf8,saved);
+     return safe;
+ }
++#ifdef HB_BOOT_HANDOFF_QEMU
++static bool stop_for_transfer(){
++#ifdef HB_DUAL_STOP
++    bool high=ehci::quiesce();
++    bool companions=quiesce();
++    return high && companions;
++#else
++    return quiesce();
++#endif
++}
+ bool confirm(const atv_boot_info& info,uint32_t args,unsigned target,Status& status){
+     using adapters::Result;
+     if(target>3||status.storage_count!=1||status.storage.media!=adapters::Media::catalog||
+@@ -647,7 +675,7 @@
+         if(!internal::prepare(info,args,target,prepared)){
+             status_update(status);return false;
+         }
+-        if(!quiesce()){status_update(status);return false;}
++        if(!stop_for_transfer()){status_update(status);return false;}
+         native::launch(target,info,args,prepared);
+     }
+ #endif
+@@ -671,7 +699,7 @@
+             }
+             // No descriptor or old image may be overwritten until every
+             // controller has stopped and PCI bus mastering reads back off.
+-            if(!quiesce()){
++            if(!stop_for_transfer()){
+                 status_update(status);
+                 return false;
+             }
+--- a/src/uhci.hpp
++++ b/src/uhci.hpp
+@@ -8,6 +8,7 @@
+ bool start(const atv_boot_info& info, uint32_t args_address, Status& status);
+ // Returns one event at most per call, with bounded waits.
+ bool poll(Key& event, Status& status);
++bool quiesce();
+ #ifdef HB_BOOT_HANDOFF_QEMU
+ bool confirm(const atv_boot_info& info,uint32_t args,unsigned target,Status& status);
+ #endif
+--- a/src/ehci.cpp
++++ b/src/ehci.cpp
+@@ -240,6 +240,7 @@
+         uint32_t id=pci(0);
+         if((id==0x24cd8086u||id==0x293a8086u)&&(pci(8)>>8)==0x0c0320u)goto found;
+     }
++    c.pci=0; // No supported EHCI device on a legacy QEMU machine.
+     return false;
+ found:
+ #else
+@@ -301,6 +302,34 @@
+     hb_ehci_stage=10;
+     return c.active;
+ }
++bool quiesce(){
++#ifdef HB_BOOT_EHCI_QEMU
++    // The single-UHCI fixture legitimately has no EHCI companion.
++    if(!c.pci && hb_ehci_stage==2)return true;
++#endif
++    if(!c.op || !c.pci || !c.mmio)return false;
++    uint32_t saved=in32(0xcf8);
++    bool safe=c.active && (pci(8)>>8)==0x0c0320u &&
++              pci(0x10)==c.mmio && (pci(4)&2u);
++    if(safe){
++        put(INTR,0);
++        put(CMD,reg(CMD)&~(ASE|PSE));
++        if(!wait_reg(STS,ASS|PSS,0))safe=false;
++        put(CMD,0);
++        if(!wait_reg(STS,HALTED|ASS|PSS,HALTED))safe=false;
++        if(reg(INTR)!=0 || (reg(CMD)&(RUN|ASE|PSE|RESET)) ||
++           (reg(STS)&(HSE|HALTED|ASS|PSS))!=HALTED)safe=false;
++    }
++    // Even on a timeout, revoke DMA on the recognized controller.
++    if((pci(8)>>8)==0x0c0320u && pci(0x10)==c.mmio){
++        pci_command(uint16_t(pci(4))&~4u);
++        if(pci(4)&4u)safe=false;
++    } else safe=false;
++    out32(0xcf8,saved);
++    c.active=false;
++    c.hub_ports=0;
++    return safe;
++}
+ bool poll(Key& k){
+     if(!c.active)return false;
+     if(reg(STS)&(HALTED|HSE)){disable();return false;}
+--- a/src/ehci.hpp
++++ b/src/ehci.hpp
+@@ -29,5 +29,6 @@
+ atv_dma_report dma_probe(const atv_boot_info&, uint32_t args);
+ bool start(const atv_boot_info&,uint32_t args);
+ bool poll(Key&);
++bool quiesce();
+ void append(InputStatus&);
+ }

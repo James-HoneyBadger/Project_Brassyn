@@ -1,0 +1,3 @@
+desc "Vega I - 286 boot probe" fd0 vega286.img cpu 286 video vga
+desc "Vega I - MS-DOS 6.22" hd0 msdos622-base.img chs0 64,16,63 boot hd0 cpu 286 video vga
+desc "Vega I - Windows 3.1 VGA" hd0 windows31-vga.img chs0 64,16,63 boot hd0 cpu 286 video vga

@@ -1,0 +1,16 @@
+/build/
+__pycache__/
+*.img
+boot.efi
+*.raw
+*.iso
+*.vhd
+*.vhdx
+*.qcow2
+*.ntfs
+*.sys
+*.efi
+*.kext
+*.hive
+*.hbx
+*.key

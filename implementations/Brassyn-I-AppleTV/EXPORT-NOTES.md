@@ -1,0 +1,9 @@
+# Brassyn Sr source preview — 0.1.0-preview
+
+Source export of Honey Badger Computer research checkpoint `eda25dfef7626fe85056940b6b38e7dc200acf99`, dated December 28, 2026. This public repository is an independent source snapshot, not the private development repository or an image of the physical Apple TV. Original GPL-3.0-only code and the upstream provenance and license notices are retained. Private screenshots, repository infrastructure and compiled artifacts are excluded; public-facing documentation and links were adjusted. Historical documents may describe earlier experimental mechanisms, not the current two-choice product.
+
+The physical Apple TV owner confirmed native Windows 2000 Professional desktop and keyboard/mouse use. The completed physical Windows/Mellivora dual-boot installation and separate-drive installer are not qualified. The public preview is intended for diskless QEMU and offline source research. It cannot install Windows by itself. All proprietary inputs and recovery media remain user-supplied and local. Do not flash any source-generated artifact to a device without a matching, independently qualified recovery and deployment plan.
+
+On January 1, 2027 the exported source passed `make check` on an x86-64 Linux host, including 31 Python tests and the host checks. An Apple Silicon cross-build produced the native Mach-O menu and synthetic fixtures, but its host-native tests require Linux ELF section attributes; use the supported Linux route rather than a native macOS build.
+
+The fresh public-source Linux run also passed `make emulator-test internal-menu-emulator-test`: synthetic menu and input, framebuffer, guarded handoff, valid and corrupt payload handling, and unchanged read-only fixtures. No physical drive was attached to those tests. Full physical deployment remains pending.

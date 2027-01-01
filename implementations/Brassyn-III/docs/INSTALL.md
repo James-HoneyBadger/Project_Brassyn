@@ -1,0 +1,15 @@
+# Brassyn III 0.1.0 — first physical desktop preview
+
+Experimental Pi Zero 2 W developer preview. Actual P10 firmware and SeaBIOS ROMs used during the January 1, 2027 physical Windows 2000 desktop/FreeCell milestone are included; see the public qualification record. The firmware is byte-for-byte identical to that build. The included 16 MiB DOSDISK.IMG is an original **synthetic HID diagnostic boot sector**, not DOS or Windows.
+
+1. Use a spare, backed-up SD card with an MBR/FAT32 partition. Do not use a card containing valuable data.
+2. Run `bash fetch-pi-boot.sh` from the extracted directory (requires curl, shasum and Internet on your development computer). This fetches the exact official Raspberry Pi DTB directly from its pinned upstream source and checks its digest. The unmodified Broadcom Pi boot binaries are otherwise included, with their license.
+3. Copy everything inside `sd/` into the root of your spare FAT32 card. Eject it safely, insert in a Pi Zero 2 W, connect HDMI and USB OTG keyboard/mouse, and boot. The diagnostic displays P10 HID PROBE READY; press A, move the mouse and click/release the left button. This synthetic disk previously passed in the Pi proxy; the assembled release kit as a whole has not yet been physically retested.
+4. To experiment with Windows 2000, prepare your own lawfully licensed, bootable x86 raw hard disk image using a separate PC emulator. Shut down, retain the diagnostic disk, then replace DOSDISK.IMG on a separate expendable card with a copy of your prepared guest. The guest can be compacted using the public pack-sparse-disk.py tool. Use 128 MiB RAM, legacy IDE and standard VGA; use offline guest configuration. This preview does not include a Windows installer or a complete independent Windows installation recipe.
+5. Initial boot can be extremely slow, and Plug and Play discovery and an invalid time warning were observed. Keep network offline; do not depend on this for production use. Physical combined keyboard/mouse, shutdown, repeat boots and guest persistence still need qualification.
+
+Source and corresponding build materials: the companion corresponding-source archive and public repository at https://github.com/James-HoneyBadger/Brassyn-III. The source archive includes the actual patched P10 translation unit inputs, pinned Circle/Newlib/Tiny386/SeaBIOS source and build configuration/recipe. The BIOS was built from open-source SeaBIOS, not a proprietary ROM dump. Licenses are retained. The diagnostic and project source are GPL-3.0-or-later; each upstream component keeps its own license. No Microsoft binaries, disk images or credentials.
+
+## Download and verify
+
+[Download the preview ZIP, corresponding-source archive and SHA256SUMS](https://github.com/James-HoneyBadger/Brassyn-III/releases/tag/v0.1.0-preview). Save the assets together and verify the manifest with `sha256sum -c SHA256SUMS` (Linux) or `shasum -a 256 -c SHA256SUMS` (macOS). Extract the preview ZIP; paths in this guide are relative to the extracted kit. The release assets were downloaded from GitHub and checksum-verified on January 1, 2027. The guest operating system is not included.
