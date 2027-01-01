@@ -39,6 +39,12 @@ The two-choice menu, USB input regression and guarded handoff fixtures passed th
 
 The working Windows installation and bootloader are frozen as the recovery baseline. No reinstall, repartitioning or bootloader replacement is authorized. This independent public source preview is exported from the private research branch; the original development repository and physical baseline remain private and untouched. It is not a turnkey installer.
 
+## SP7 compatibility baseline
+
+Brassyn_AppleTV tracks the same [Project:Brassyn SP7](../../docs/sp7/INSTALL.md) source recipe; the Apple TV boot and storage implementation stays platform-specific. The current physical Windows 2000 SP4 boot remains the protected recovery baseline. The earlier 256 MiB offline QEMU SP7 run passed; the current Apple TV physical installation has not yet been qualified for SP7. The target is to reproduce the complete Project:Brassyn SP7 toolkit and compatibility baseline on a disposable Apple TV-derived candidate before a hardware test.
+
+See [SP7 parity and acceptance gates](docs/sp7-parity.md). No physical disk update or new release is implied.
+
 ## Hardware
 
 - First-generation Apple TV (Intel IA-32, 256 MB RAM), original internal disk
