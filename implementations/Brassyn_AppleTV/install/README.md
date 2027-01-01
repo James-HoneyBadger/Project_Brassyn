@@ -1,6 +1,6 @@
 # Honey Badger Computer installation kit
 
-**First-generation Apple TV (A1218 / AppleTV1,1) only.** Windows 2000 Brassyn and Mellivora/OS are the only product operating systems. The source kit documents original-disk, replacement-disk and removable-USB research paths. It is not a qualified complete installer, and no Apple or Microsoft operating system files are distributed. Download the [source preview](https://github.com/James-HoneyBadger/Brassyn-I/releases/tag/v0.1.0-preview) or clone the repository for the diskless emulator.
+**First-generation Apple TV (A1218 / AppleTV1,1) only.** Windows 2000 Brassyn and Mellivora/OS are the only product operating systems. The source kit documents original-disk, replacement-disk and removable-USB research paths. It is not a qualified complete installer, and no Apple or Microsoft operating system files are distributed. Download the [source preview](https://github.com/James-HoneyBadger/Brassyn_AppleTV/releases/tag/v0.1.0-preview) or clone the repository for the diskless emulator.
 
 ## Choose the route
 
@@ -28,7 +28,7 @@ The image creation tools only accept ordinary files. The full final internal ima
 
 ```sh
 git clone https://github.com/James-HoneyBadger/Project_Brassyn.git
-cd Project_Brassyn/implementations/Brassyn-I-AppleTV
+cd Project_Brassyn/implementations/Brassyn_AppleTV
 make check
 make emulator-test
 make internal-menu-emulator-test

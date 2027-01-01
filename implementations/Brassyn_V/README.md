@@ -1,13 +1,15 @@
-# Brassyn V — Windows 7 on Raspberry Pi research
+# Brassyn_V — Windows 7 on Raspberry Pi research
 
 A separate, planned generation in James Temple's Project Brassyn family. Target: a lawfully supplied Windows 7 x86 guest running locally on an ARM-based Raspberry Pi, with Pi 5 as the initial candidate, subject to feasibility. No Windows 7 boot or compatibility is claimed. No Windows media, keys or binaries are included.
 
 ## Family
-- I: Project Brassyn, Windows 2000 SP7 x86 toolkit; also native first-generation Apple TV (Brassyn I).
-- II: Brassyn Jr, Windows 3.1 on ESP32.
-- III: Windows 2000 on Raspberry Pi Zero 2 W, physically demonstrated.
-- IV: Windows 2000 on Raspberry Pi 5, physical qualification in progress.
-- V: Windows 7 on Raspberry Pi, future feasibility research.
+
+- Project:Brassyn: Windows 2000 SP7 x86 toolkit.
+- Brassyn_AppleTV: native first-generation Apple TV.
+- Brassyn_Jr: Windows 3.1 on ESP32.
+- Brassyn_III: Windows 2000 on Raspberry Pi Zero 2 W, physically demonstrated.
+- Brassyn_IV: Windows 2000 on Raspberry Pi 5, physical qualification pending.
+- Brassyn_V: Windows 7 on Raspberry Pi, future feasibility research.
 
 ## Gates
 1. Establish IV's physical Pi 5 boot, input, storage and working Windows 2000 baseline. Preserve all originals, working cards and golden releases.

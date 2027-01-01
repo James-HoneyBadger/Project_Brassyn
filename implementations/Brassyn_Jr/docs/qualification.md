@@ -19,4 +19,4 @@ The public kit includes no proprietary guest images. Two photographs of the actu
 
 ## January 1, 2027 release verification
 
-The [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn-Jr/releases/tag/v0.1.0-preview) contains the exact 998,608-byte demonstrated app firmware. The uploaded firmware kit and corresponding-source archive were downloaded and their published SHA-256 checksums passed. This confirms distribution integrity, not a fresh-board installation or a repeat physical test. The full-device installation and cold-boot/endurance gates remain open.
+The [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_Jr/releases/tag/v0.1.0-preview) contains the exact 998,608-byte demonstrated app firmware. The uploaded firmware kit and corresponding-source archive were downloaded and their published SHA-256 checksums passed. This confirms distribution integrity, not a fresh-board installation or a repeat physical test. The full-device installation and cold-boot/endurance gates remain open.

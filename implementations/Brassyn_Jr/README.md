@@ -1,4 +1,4 @@
-# Brassyn Jr.
+# Brassyn_Jr
 
 **I got Windows 3.1 running on a LilyGO TTGO VGA32 v1.4. Yes, an ESP32.**
 
@@ -38,7 +38,7 @@ See [hardware qualification](docs/qualification.md). A downloadable developer pr
 
 ## Download the developer preview
 
-**[Brassyn Jr. 0.1.0 — First Physical Preview](https://github.com/James-HoneyBadger/Brassyn-Jr/releases/tag/v0.1.0-preview)** includes the exact physically demonstrated app-only ESP32 firmware, original synthetic 286 boot probe, launcher configuration, checksums, corresponding-source archive and installation notes. It is not a full-device image and requires the verified compatible existing bootloader and factory app partition. No DOS/Windows guest disk is included. The ZIP and separate corresponding-source archive were downloaded back from GitHub and verified against the published SHA-256 manifest.
+**[Brassyn Jr. 0.1.0 — First Physical Preview](https://github.com/James-HoneyBadger/Brassyn_Jr/releases/tag/v0.1.0-preview)** includes the exact physically demonstrated app-only ESP32 firmware, original synthetic 286 boot probe, launcher configuration, checksums, corresponding-source archive and installation notes. It is not a full-device image and requires the verified compatible existing bootloader and factory app partition. No DOS/Windows guest disk is included. The ZIP and separate corresponding-source archive were downloaded back from GitHub and verified against the published SHA-256 manifest.
 
 **Start here:** download the preview ZIP, `SHA256SUMS`, and the corresponding-source archive if you intend to build or study the emulator. Verify the manifest (`sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS), extract the preview ZIP and follow its `INSTALL.md`. For the installation scope and chip/partition checks, see [the online release guide](docs/INSTALL.md).
 

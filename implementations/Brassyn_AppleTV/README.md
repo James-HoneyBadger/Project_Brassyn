@@ -1,4 +1,4 @@
-# Brassyn I — Honey Badger Computer (Apple TV 1)
+# Brassyn_AppleTV — Honey Badger Computer (Apple TV 1)
 
 **Native Windows 2000 on a first-generation Apple TV, with experimental two-OS boot research.**
 
@@ -8,7 +8,7 @@ A first-generation Apple TV (A1218) repurposed as a compact, experimental dual-b
 
 ## Quick start
 
-Download `Brassyn-Sr-0.1.0-preview-source.zip` and `SHA256SUMS` from [Releases](https://github.com/James-HoneyBadger/Brassyn-I/releases/tag/v0.1.0-preview). The preserved archive retains the original Brassyn Sr filename. On an x86 Linux host:
+Download `Brassyn-Sr-0.1.0-preview-source.zip` and `SHA256SUMS` from [Releases](https://github.com/James-HoneyBadger/Brassyn_AppleTV/releases/tag/v0.1.0-preview). The preserved archive retains the original Brassyn Sr filename. On an x86 Linux host:
 
 ```sh
 sha256sum -c SHA256SUMS

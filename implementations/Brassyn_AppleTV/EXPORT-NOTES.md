@@ -1,4 +1,4 @@
-# Brassyn Sr source preview — 0.1.0-preview
+# Brassyn_AppleTV source preview (published as Brassyn Sr) — 0.1.0-preview
 
 Source export of Honey Badger Computer research checkpoint `eda25dfef7626fe85056940b6b38e7dc200acf99`, dated December 28, 2026. This public repository is an independent source snapshot, not the private development repository or an image of the physical Apple TV. Original GPL-3.0-only code and the upstream provenance and license notices are retained. Private screenshots, repository infrastructure and compiled artifacts are excluded; public-facing documentation and links were adjusted. Historical documents may describe earlier experimental mechanisms, not the current two-choice product.
 
