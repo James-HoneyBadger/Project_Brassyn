@@ -2,12 +2,14 @@
 
 **Experimental, native 32-bit Windows 2000 target.** This branch is separate from all released Brassyn milestones and from Mellivora's Apple TV branch. No Apple TV firmware, original drive, or production VM is modified by the staging tools.
 
-## Status (2026-12-26)
+> Historical December 26 staging experiment. Native Windows 2000 later reached the desktop on the physical Apple TV. For current installation boundaries, qualification and the downloadable public source, see [Brassyn Sr](https://github.com/James-HoneyBadger/Brassyn-Sr). The historical staging tools below are not a complete deployment recipe.
+
+## Status at the December 26 checkpoint
 
 - NTATV v1.1 published utility ISO: verified SHA-256.
 - A fresh sparse 15 GiB raw image was constructed on the Debian test host. Primary partition 1 is reserved for Windows; partition 2 is a 64 MiB FAT32 BOOT volume containing the upstream EFI/FreeLoader files.
 - Verified the MBR entries, FAT32 payload hashes, exact partition readback, matching BPB hidden-sector offset, and backup FAT32 boot sector. QEMU recognizes the image as raw.
-- A separate install copy was made; an owner-provided English Windows 2000 Professional SP4 ISO was verified and attached read-only. Text-mode Setup recognized C: (15,295 MiB) and D: (64 MiB FAT32 BOOT), formatted C: to NTFS, copied files and rebooted. An original VM-only MBR chainloader fixed the blank MBR bootstrap while preserving the Windows disk signature and partition table. Graphical Setup completed device detection and reached the product-key screen. Setup is paused for owner-supplied valid license key entry; **Windows installation and NTATV guest-driver integration are not yet complete.** Native Apple TV boot and physical device support remain untested.
+- A separate install copy was made; an owner-provided English Windows 2000 Professional SP4 ISO was verified and attached read-only. Text-mode Setup recognized C: (15,295 MiB) and D: (64 MiB FAT32 BOOT), formatted C: to NTFS, copied files and rebooted. An original VM-only MBR chainloader fixed the blank MBR bootstrap while preserving the Windows disk signature and partition table. Graphical Setup completed device detection and reached the product-key screen. Setup is paused for owner-supplied valid license key entry; **At this checkpoint, Windows installation and NTATV guest-driver integration were not yet complete.** Native Apple TV boot and physical device support had not yet been tested.
 - No original Apple TV disk, USB rescue stick, or physical block device was written. The source-only branch contains no Microsoft media, acquired binaries, or disk image.
 
 ## Prerequisites
@@ -36,7 +38,7 @@ python3 experiments/apple-tv-1/prepare-image.py \
 
 The script refuses an existing output and checks the pinned ISO, copies the upstream BOOT files (omitting Finder metadata), verifies each file read back from FAT32, and validates the FAT32 BPB and its backup sector, and reads back the MBR/partition from the final image. This is a staging layout, not a flashable Windows installation: an MBR boot code and Windows filesystem are still needed. Partition 1 starts at LBA 2048; partition 2 starts at LBA 31326208. Both are primary partitions.
 
-## Phase 2: install a stock baseline (in progress)
+## Historical phase 2: install a stock baseline
 
 Follow the upstream [NTATV guide](https://distrohopper39b.com/ntatv/guide.html), using the same v1.1 media throughout. Preserve the staged image and work on a **copy**. In the VM, use ACPI/IDE and a UHCI controller, and no network. Install Windows to the first partition only, preserving the BOOT partition. If Setup changes the partition table, revalidate it against the intended layout before proceeding. Set a local administrator password and disable automatic login to make initial USB enumeration more reliable. Use the source media supplied by the owner; do not fetch or distribute operating system or key material.
 
@@ -65,7 +67,7 @@ After setup:
 4. Confirm the first partition is usable, the BOOT FAT32 files and MBR remain intact, and record the image hash. This is not proof that Apple TV hardware will boot.
 5. Only after the original Apple TV installation is backed up and a **separate** spare internal disk is available, obtain permission for a hardware boot test.
 
-## Phase 3: qualify NTATV on hardware (pending)
+## Historical phase 3: planned NTATV hardware checks
 
 - First boot: framebuffer HDMI, local login, USB keyboard/mouse, and IDE access.
 - Check 256 MiB RAM behavior, RTL8139 Ethernet on isolated LAN, optical audio, and repeated cold boots.
@@ -73,8 +75,8 @@ After setup:
 - Known upstream limitations: HDMI audio and IR remote unsupported; analog audio very quiet; Windows 2000 software restart unavailable; safe mode not reliable. Use normal shutdown then power cycle as needed. Never power-cycle while filesystem operations are active.
 - Keep the obsolete operating system off the public internet.
 
-## Phase 4: Brassyn integration (pending)
+## Historical phase 4: Brassyn integration
 
-Work on a new copy of the working stock image. Introduce the separately acquired, licensed compatibility updates and extended kernel incrementally, running boot and stability checks between changes. Use the documented SP7 source-only toolkit and test it at 256 MiB before considering SP8 research components. No release or main-branch merge until actual hardware qualification.
+Work on a new copy of the working stock image. Introduce the separately acquired, licensed compatibility updates and extended kernel incrementally, running boot and stability checks between changes. Use the documented SP7 source-only toolkit only with separately qualified hardware and a disposable copy. See the [current public Brassyn Sr preview](https://github.com/James-HoneyBadger/Brassyn-Sr/releases/tag/v0.1.0-preview) for the actual distribution and remaining physical deployment gates.
 
 Sources: [NTATV project status](https://distrohopper39b.com/ntatv/), [installation guide](https://distrohopper39b.com/ntatv/guide.html), [v1.1 release](https://github.com/DistroHopper39B/NTATV/releases/tag/v1.1).
