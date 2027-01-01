@@ -1,10 +1,27 @@
-# Physical qualification — January 1, 2027
+# P10 build and hardware qualification — January 1, 2027
 
-Engineering source baseline: `a2a774db6aa64aa176137811c4355a537c87133c` (P10). The public snapshot was exported from this private engineering revision; its public Git history begins with the source publication.
+Engineering source baseline: `a2a774db6aa64aa176137811c4355a537c87133c` (P10). The standalone Brassyn_III repository preserves the original public snapshot.
 
 P10 ARM64 kernel SHA-256, as independently verified against the pre-boot payload:
 `89a8e1ad92b52172c3f11d726d436ecc90f437bec09b64b5dfb3122c4df8e88e`.
 The kernel is not included in the Git source tree. The exact matching binary is included in the [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview). The release ZIP and corresponding-source archive were downloaded back from GitHub and checksum-verified January 1. This verifies artifact integrity; it is not a new physical qualification.
+
+## Reproducible P10 builds
+
+In the standalone repository on January 1, 2027, we ran `bash scripts/build-p10.sh` in two fresh checkouts with the changes published in [09d053b](https://github.com/James-HoneyBadger/Brassyn_III/commit/09d053b6c6dd0f319b8b71479307dd97ac1c1c92). Each build fetched the [pinned dependencies](UPSTREAM.md) and used GCC 16.1.0 for both `aarch64-elf` and `i686-elf`, with GNU Binutils 2.46.0.20260210.
+
+| Build host | Preview kernel | Output checksums |
+|---|---|---|
+| macOS | Exact match, 613,384 bytes | 19 of 19 passed |
+| Debian 13.5 Linux under WSL2 | Exact match, 613,384 bytes | 19 of 19 passed |
+
+The two manifests matched across hosts, including both SeaBIOS ROMs, the Pi boot files, configuration and license notices. The SHA-256 of each `SHA256SUMS` file was `d3669c9d8f5c3387cd8f908ff3d341e574f8d296147c4c06d6589bdd5f5d1309`.
+
+We repeated the build on both hosts from the unified Project_Brassyn root with `bash implementations/Brassyn_III/scripts/build-p10.sh`. Both runs verified all 19 files and reproduced the standalone manifest and kernel digests above.
+
+The first standalone Linux build produced a kernel 16 bytes larger because Newlib archived its object files in a different order. The [build script](../scripts/build-p10.sh) now puts the linked members of `libm.a` and `libc.a` in the P10 reference order. The preview kernel checksum remains unchanged.
+
+Only the kernel was compared with the preview binary. The 19-file comparison was between the two fresh builds. Neither rebuilt kit was booted on hardware during this check.
 
 ## Physical Raspberry Pi Zero 2 W results
 
