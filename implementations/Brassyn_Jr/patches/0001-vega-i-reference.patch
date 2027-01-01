@@ -1,0 +1,193 @@
+diff --git a/apps/Emulators/PCEmulator/CMakeLists.txt b/apps/Emulators/PCEmulator/CMakeLists.txt
+index 4a26ce8..f7e78f5 100644
+--- a/apps/Emulators/PCEmulator/CMakeLists.txt
++++ b/apps/Emulators/PCEmulator/CMakeLists.txt
+@@ -5,3 +5,8 @@ cmake_minimum_required(VERSION 3.22)
+ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+ idf_build_set_property(MINIMAL_BUILD ON)
+ project(PCEmulator)
++
++# Match Vega/OS: keep rev1 PSRAM workaround; permit SDK volatile spinlock syntax.
++if(CONFIG_SPIRAM_CACHE_WORKAROUND)
++    idf_build_set_property(CXX_COMPILE_OPTIONS "-Wno-error=volatile" APPEND)
++endif()
+diff --git a/apps/Emulators/PCEmulator/main/PCEmulator.cpp b/apps/Emulators/PCEmulator/main/PCEmulator.cpp
+index 04565fc..c90dd86 100644
+--- a/apps/Emulators/PCEmulator/main/PCEmulator.cpp
++++ b/apps/Emulators/PCEmulator/main/PCEmulator.cpp
+@@ -90,7 +90,7 @@ static fabgl::TFT16Controller tft;
+ fabgl::uiDarkTheme theme(fabgl::uiThemeAccent::Orange);
+ 
+ // header of the screens
+-static constexpr char const * Title   = "PC Emulator";
++static constexpr char const * Title   = "Vega I - 286 Lab";
+ static constexpr char const * Credits = "www.fabgl.com - Fabrizio Di Vittorio";
+ 
+ 
+@@ -139,8 +139,8 @@ static bool downloadOK    = false;
+ // connects with the saved credentials, or asks to configure the WiFi
+ bool checkWiFi()
+ {
+-  wifiConnected = wifi.check(&ibox);
+-  return wifiConnected;
++  wifiConnected = false;
++  return false;
+ }
+ 
+ 
+@@ -216,30 +216,8 @@ char const * getDisk(char const * url, char * filename, size_t filenameSize)
+   FileBrowser fb(SD_MOUNT_PATH);
+   if (!fabgl::Downloader::isURL(url))
+     return fb.filePathExists(url) ? url : nullptr;
+-  fabgl::Downloader::fileNameFromURL(url, filename, filenameSize);
+-  if (!fb.exists(filename, false)) {
+-#if FABGL_HAS_VGA
+-    // the 16 color frame buffer (96 KB) leaves too little internal RAM for WiFi + TLS (the handshake with the 4096 bit
+-    // RSA chain of www.fabglib.org ran out of memory with 52 KB free): 4 colors while downloading (same video mode).
+-    // The UI is not restored: after the downloads the app restarts, after a failure too
+-    static bool UI4Colors = false;
+-    if (!UI4Colors) {
+-      UI4Colors = true;
+-      ibox.end();
+-      beginUI(UI_WIDTH, UI_HEIGHT, SYSREQ_COLORS);
+-    }
+-#endif
+-    if (!checkWiFi())
+-      return nullptr;
+-    char path[strlen(SD_MOUNT_PATH) + 1 + strlen(filename) + 1];
+-    sprintf(path, "%s/%s", SD_MOUNT_PATH, filename);
+-    fabgl::Downloader downloader;
+-    if (downloader.download(&ibox, url, path) != fabgl::DownloadResult::OK) {
+-      downloadOK = false;
+-      return nullptr;
+-    }
+-  }
+-  return filename;
++  // Lab build is offline: only owner-provided local images may be mounted.
++  return nullptr;
+ }
+ 
+ 
+@@ -330,7 +308,7 @@ void setup()
+ 
+ 
+ 
+-  preferences.begin("PCEmulator", false);
++  preferences.begin("Vega286Lab", false);
+ 
+   // uncomment to clear preferences
+   //preferences.clear();
+@@ -353,8 +331,10 @@ void setup()
+   // SOC_EXTRAM_DATA_LOW, and it is directly accessed by the app. Compiler workaround for PSRAM bug
+   // (CONFIG_SPIRAM_CACHE_WORKAROUND) is disabled because it slows down CPU too much (see sdkconfig.defaults).
+   // ESP32-S3: the emulated memory is allocated from the PSRAM heap.
+-  if (!esp_psram_is_initialized())
++  if (!esp_psram_is_initialized()) {
+     ibox.message("Error!", "This app requires a board with PSRAM!", nullptr, nullptr);
++    for (;;) vTaskDelay(pdMS_TO_TICKS(1000));
++  }
+ 
+   if (!FileBrowser::mountSDCard(false, SD_MOUNT_PATH, 12))   // two handles for each disk image (see Machine::diskRead())
+     ibox.message("Error!", "This app requires a SD-CARD!", nullptr, nullptr);
+@@ -372,13 +352,8 @@ void setup()
+   fabgl::MachineLauncher launcher(&ibox, &theme, &mconf, Title, Credits);
+   launcher.onLoadItem = describeMachine;
+   launcher.setDiskImageFormats(DiskImageFormats, sizeof(DiskImageFormats) / sizeof(DiskImageFormats[0]), "newimage.img");
+-  launcher.addCommand("WiFi", VirtualKey::VK_F4, "F4", [&]() {
+-    // only to save the credentials: the network is used when a disk must be downloaded
+-    wifi.configure(&ibox);
+-    wifi.disconnect();
+-    setWiFiStatus(&launcher);
+-  });
+-  setWiFiStatus(&launcher);
++
++  launcher.setStatusText("Offline - local SD images only");
+ 
+   auto conf = launcher.run(preferences.getInt("dconf", 0));
+   preferences.putInt("dconf", launcher.selectedIndex());
+diff --git a/apps/Emulators/PCEmulator/main/linker.lf b/apps/Emulators/PCEmulator/main/linker.lf
+index d4b5d8b..2d4ea80 100644
+--- a/apps/Emulators/PCEmulator/main/linker.lf
++++ b/apps/Emulators/PCEmulator/main/linker.lf
+@@ -26,3 +26,6 @@ entries:
+   i80286:_ZN5fabglL9opAAA_AASEb (default)
+   i80286:_ZN5fabgl6i802869setMemoryEPhm (default)
+   i80286:_ZN5fabgl6i8028612setCallbacksEPvPFhS1_iEPFvS1_ihES5_PFvS1_itES3_PFtS1_iEPFbS1_iE (default)
++
++# Vega I first light: keep the rev1 PSRAM workaround; move the task-level CPU dispatch loop to mapped flash.
++  i80286:_ZN5fabgl6i802863runEPFbPvE (default)
+diff --git a/apps/Emulators/PCEmulator/main/mconf.h b/apps/Emulators/PCEmulator/main/mconf.h
+index 5bc5a4e..11048e9 100644
+--- a/apps/Emulators/PCEmulator/main/mconf.h
++++ b/apps/Emulators/PCEmulator/main/mconf.h
+@@ -87,21 +87,10 @@
+ //   desc "My MS-DOS" hd0 HDD_10M.IMG chs0 306,4,17 boot hd0 cpu 286 video vga
+ //
+ static const char DefaultConfFile[] =
+-  "desc \"FreeDOS (floppy 1.44MB)\"                    fd0 https://www.fabglib.org/downloads/floppy_FREEDOS.img"           NL
+-  "desc \"MS-DOS 3.31 (floppy 1.44MB)\"                fd0 https://www.fabglib.org/downloads/floppy_MSDOS331.img"          NL
+-  "desc \"CP/M 86 + Turbo Pascal 3 (floppy 1.44MB)\"   fd0 https://www.fabglib.org/downloads/floppy_CPM86.img"             NL
+-  "desc \"Linux ELKS 0.4.0 (floppy 1.44MB)\"           fd0 https://www.fabglib.org/downloads/floppy_ELK040.img"            NL
+-  "desc \"FreeDOS (HDD 8MB)\"                          hd0 https://www.fabglib.org/downloads/hd8_FREEDOS.img     boot hd0" NL
+-  "desc \"DOS Programs and Games (HDD 20MB)\"          hd0 https://www.fabglib.org/downloads/hd20_DOSPROG.img    boot hd0" NL
+-  "desc \"DOS Programming Tools (HDD 20MB)\"           hd0 https://www.fabglib.org/downloads/hd20_DOSDEV.img     boot hd0" NL
+-  "desc \"Windows 3.0 (HDD 20MB)\"                     hd0 https://www.fabglib.org/downloads/hd20_WINHERC.img    boot hd0" NL
+-  "desc \"Windows 3.0 Standard Mode (286, HDD 20MB)\"  hd0 https://www.fabglib.org/downloads/hd20_WIN286.img     boot hd0 cpu 286" NL
+-  "desc \"Windows 3.1 VGA (286, HDD 33MB)\"            hd0 https://www.fabglib.org/downloads/windows31-vga.img   boot hd0 cpu 286 video vga" NL
+-  "desc \"GEM 3.13 (HDD 8MB)\"                         hd0 https://www.fabglib.org/downloads/hd8_GEM31.img       boot hd0" NL
+-  "desc \"GEOS 2.0 (HDD 20MB)\"                        hd0 https://www.fabglib.org/downloads/hd20_GEOS20.img     boot hd0" NL
+-  "desc \"MS-DOS 5.00 (HDD 8MB)\"                      hd0 https://www.fabglib.org/downloads/hd8_MSDOS500.img    boot hd0" NL
+-  "desc \"MS-DOS 6.22 (HDD 8MB)\"                      hd0 https://www.fabglib.org/downloads/hd8_MSDOS622.img    boot hd0" NL
+-  "desc \"SvarDOS (HDD 10MB)\"                          hd0 https://www.fabglib.org/downloads/hd10_SVARDOS.img    boot hd0" NL;
++  "desc \"Vega I - 286 boot probe\" fd0 vega286.img cpu 286 video vga" NL
++  "desc \"Vega I - FreeDOS\" fd0 freedos.img cpu 286 video vga" NL
++  "desc \"Vega I - Windows 3.0\" hd0 windows30.img boot hd0 cpu 286 video vga" NL
++  "desc \"Vega I - Windows 3.1 VGA\" hd0 windows31-vga.img boot hd0 cpu 286 video vga" NL;
+ 
+ 
+ // tags of the configurations file and layout of the configuration editor (one row per field, sameRow = at the right
+diff --git a/apps/Emulators/PCEmulator/partitions.csv b/apps/Emulators/PCEmulator/partitions.csv
+index 290a7cc..2646e4b 100644
+--- a/apps/Emulators/PCEmulator/partitions.csv
++++ b/apps/Emulators/PCEmulator/partitions.csv
+@@ -1,5 +1,5 @@
+-# Name,   Type, SubType, Offset,  Size, Flags
+-nvs,      data, nvs,     0x9000,  0x5000,
+-otadata,  data, ota,     0xe000,  0x2000,
+-app0,     app,  ota_0,   0x10000, 0x300000,
+-spiffs,   data, spiffs,  0x310000,0xF0000,
++# ESP-IDF Partition Table
++# Name, Type, SubType, Offset, Size, Flags
++nvs,data,nvs,0x9000,24K,
++phy_init,data,phy,0xf000,4K,
++factory,app,factory,0x10000,1500K,
+diff --git a/apps/Emulators/PCEmulator/sdkconfig.defaults b/apps/Emulators/PCEmulator/sdkconfig.defaults
+index 4475b39..c89ffcc 100644
+--- a/apps/Emulators/PCEmulator/sdkconfig.defaults
++++ b/apps/Emulators/PCEmulator/sdkconfig.defaults
+@@ -30,7 +30,9 @@ CONFIG_ULP_COPROC_RESERVE_MEM=4096
+ # The compiler workaround for ESP32 rev.1 PSRAM bug is disabled because it slows down the CPU too much.
+ CONFIG_SPIRAM=y
+ CONFIG_SPIRAM_USE_MEMMAP=y
+-CONFIG_SPIRAM_CACHE_WORKAROUND=n
++CONFIG_SPIRAM_CACHE_WORKAROUND=y
++CONFIG_SPIRAM_CACHE_WORKAROUND_STRATEGY_DUPLDST=y
++CONFIG_PICO_PSRAM_CS_IO=10
+ CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+ 
+ # FAT fast seek (in-memory cluster map) for disk images, opened read-only for reads (see Machine::diskRead())
+diff --git a/apps/Emulators/PCEmulator/sdkconfig.defaults.esp32 b/apps/Emulators/PCEmulator/sdkconfig.defaults.esp32
+index 656e11b..9002dc0 100644
+--- a/apps/Emulators/PCEmulator/sdkconfig.defaults.esp32
++++ b/apps/Emulators/PCEmulator/sdkconfig.defaults.esp32
+@@ -2,8 +2,8 @@
+ 
+ # Flash and PSRAM at 80 MHz (code and the emulated PC memory are read through the cache)
+ CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+-CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+-CONFIG_SPIRAM_SPEED_80M=y
++CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
++CONFIG_SPIRAM_SPEED_40M=y
+ 
+ # IRAM room for the 80286 core (main/linker.lf). WiFi code from flash: a 20 MB disk downloaded at 92.7 KB/s
+ CONFIG_ESP_WIFI_IRAM_OPT=n

@@ -1,0 +1,11 @@
+/vendor/
+/build/
+*.img
+*.bin
+*.elf
+*.map
+*.log
+*.vdi
+*.vhd
+*.qcow2
+.DS_Store

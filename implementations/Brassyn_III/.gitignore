@@ -1,0 +1,24 @@
+# Generated, private, or locally supplied artifacts
+*.img
+*.IMG
+*.iso
+*.ISO
+*.vdi
+*.vhd
+*.vhdx
+*.qcow*
+*.bin
+*.elf
+*.o
+*.a
+*.log
+*.key
+*.pem
+.env
+build/
+dist/
+circle/
+tiny386/
+newlib/
+seabios/
+.DS_Store

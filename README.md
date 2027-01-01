@@ -1,4 +1,21 @@
-# HB Brassyn — Windows 2000 Compatibility & Modernization Research
+# Project:Brassyn
+
+A family of historical Windows computing research by James Temple, spanning original x86 and native Apple TV hardware, ESP32 and Raspberry Pi. Each implementation has its own build requirements, qualification evidence and licensing.
+
+| Project | Hardware / environment | Status / existing download |
+| --- | --- | --- |
+| **Project:Brassyn** | Windows 2000 SP7 — x86 compatibility and offline programming toolkit | [SP7 source recipe](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
+| [Brassyn_AppleTV](implementations/Brassyn_AppleTV/) | Native Windows 2000 on Apple TV 1 | [Apple TV source preview](https://github.com/James-HoneyBadger/Brassyn_AppleTV/releases/tag/v0.1.0-preview); two-OS integration experimental |
+| [Brassyn_Jr](implementations/Brassyn_Jr/) | Windows 3.1 on ESP32 TTGO VGA32 | [Physical firmware and source preview](https://github.com/James-HoneyBadger/Brassyn_Jr/releases/tag/v0.1.0-preview) |
+| [Brassyn_III](implementations/Brassyn_III/) | Windows 2000 on Pi Zero 2 W, bare-metal ARM64 | [Physical desktop / firmware and source preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview) |
+| [Brassyn_IV](implementations/Brassyn_IV/) | Windows 2000 on Pi 5, bare-metal ARM64 | P0 kernel and boot media built; physical qualification pending |
+| [Brassyn_V](implementations/Brassyn_V/) | Windows 7 on Raspberry Pi | Planned; no boot or release claimed |
+
+The original SP7 tree stays at the repository root for compatibility with existing build recipes; all additional implementations are under [implementations/](implementations/). The existing release archives remain at their established download locations with their original tags and checksums. Supply your own licensed guest OS; no proprietary guest images are distributed.
+
+## Project:Brassyn — SP7
+
+Windows 2000 compatibility and modernization research.
 
 [Project Wiki](https://github.com/James-HoneyBadger/Project_Brassyn/wiki) · [My Windows 2000 history](https://github.com/James-HoneyBadger/Project_Brassyn/wiki/History)
 
@@ -200,14 +217,3 @@ I'm doing this because it's fun. No more, no less.
 **Because it works… ’nuff said.**
 
 — James Temple, retired application developer and incurable computer tinkerer
-
-## The Brassyn family
-
-| Project | Hardware / environment | Download |
-| --- | --- | --- |
-| [Brassyn I / SP7](https://github.com/James-HoneyBadger/Project_Brassyn) | Windows 2000 x86 compatibility and offline programming toolkit, qualified in QEMU/KVM | [SP7 source recipe](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
-| [Brassyn Sr](https://github.com/James-HoneyBadger/Brassyn-Sr) | Native Windows 2000 on the first-generation Apple TV; two-OS integration remains experimental | [Apple TV source preview](https://github.com/James-HoneyBadger/Brassyn-Sr/releases/tag/v0.1.0-preview) |
-| [Brassyn Jr](https://github.com/James-HoneyBadger/Brassyn-Jr) | Windows 3.1 on the ESP32 TTGO VGA32 v1.4 | [Firmware and source preview](https://github.com/James-HoneyBadger/Brassyn-Jr/releases/tag/v0.1.0-preview) |
-| [Brassyn III](https://github.com/James-HoneyBadger/Brassyn-III) | Windows 2000 x86 guest on Pi Zero 2 W bare-metal ARM64 firmware | [Firmware and source preview](https://github.com/James-HoneyBadger/Brassyn-III/releases/tag/v0.1.0-preview) |
-
-All projects are independent historical computing research. Bring your own licensed guest operating system and read the platform-specific setup and qualification notes before use.
