@@ -12,13 +12,13 @@ Brassyn III is a standalone, bare-metal ARM64 firmware that emulates an x86 PC l
 
 Windows 2000 build 2195: `C:\>dir` lists the guest C: drive and returns to the prompt. No USB thumb drive was attached during this run.
 
-### FreeCell — earlier gameplay photograph
+### FreeCell — after four moves
 
-[![FreeCell Game 1942 in progress with four occupied free cells](docs/images/freecell-on-pi-zero-2-w.jpg)](docs/images/freecell-on-pi-zero-2-w.jpg)
+[![FreeCell Game 1942 after four moves with four occupied free cells](docs/images/freecell-four-moves-on-pi-zero-2-w.jpeg)](docs/images/freecell-four-moves-on-pi-zero-2-w.jpeg)
 
-The separate photograph shows FreeCell Game #1942 after multiple successful card moves, with all four free cells occupied.
+FreeCell Game #1942 after four successful moves, with all four free cells occupied, on the earlier Pi Zero 2 W with a black heatsink.
 
-Both photographs were taken by the owner on physical Raspberry Pi Zero 2 W hardware. External USB mass-storage access is not qualified by these demonstrations.
+Both photographs were taken by the owner on two separate physical Raspberry Pi Zero 2 W units: the bare board for CMD and the heatsink-equipped board for FreeCell. External USB mass-storage access is not qualified by these demonstrations.
 
 ## What is it?
 
