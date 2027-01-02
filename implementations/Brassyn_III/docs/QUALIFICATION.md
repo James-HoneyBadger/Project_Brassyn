@@ -72,7 +72,7 @@ The original photograph was supplied by the owner on January 1; the archived Web
 | Interactive Explorer desktop, Start menu and cascading menus | Observed |
 | Physical USB mouse movement and clicks | Observed |
 | Explorer Games folder window | Observed |
-| FreeCell launch, 52-card deal and multiple successful card moves | Observed; gameplay photograph below |
+| FreeCell launch, 52-card deal and four successful moves | Observed; gameplay photograph below |
 | Windows 2000 Command Prompt and guest C: directory listing | [PASS](#physical-windows-2000-command-prompt-test) |
 | Hardware discovery | Observed; completion not confirmed |
 | Keyboard and mouse through one USB hub, P10 diagnostic | [PASS](#physical-p10-usb-hub-test) |
@@ -83,8 +83,10 @@ The original photograph was supplied by the owner on January 1; the archived Web
 
 The photographs and video from the physical session establish visible progress and interaction. Initialization and rendering were unusually slow; no stopwatch benchmark or claim of general stability was made. An Invalid System Time warning appeared before the user profile loaded; RTC handling needs follow-up.
 
-![Earlier FreeCell Game 1942 photograph, with four occupied free cells after multiple moves](images/freecell-on-pi-zero-2-w.jpg)
+![FreeCell Game 1942 after four successful moves with four occupied free cells](images/freecell-four-moves-on-pi-zero-2-w.jpeg)
 
-*Earlier gameplay photograph, separate from the command-prompt run. The game is already underway, not merely launched.*
+*Original owner photograph after four moves, on a different physical Pi Zero 2 W with a black heatsink. The CMD run used the bare Pi Zero 2 W. The game is already underway, not merely launched.*
+
+The full-resolution four-move photograph is retained byte-for-byte (SHA-256 `23e1b7481640758ae1a3d3650f15bd19661f7a884bb19a14f2c3062dea70424c`). The earlier smaller copy remains in the repository as historical evidence.
 
 In prior ARM64 hardware proxy testing, P10 also passed a synthetic USB hub/keyboard/mouse movement, click and release probe; RTC status, double-fault, sparse high-LBA and FreeDOS regressions passed. These are proxy tests, distinct from the physical Windows session.
