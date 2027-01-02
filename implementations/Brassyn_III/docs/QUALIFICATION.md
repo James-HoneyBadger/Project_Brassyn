@@ -83,8 +83,8 @@ The original photograph was supplied by the owner on January 1; the archived Web
 
 The photographs and video from the physical session establish visible progress and interaction. Initialization and rendering were unusually slow; no stopwatch benchmark or claim of general stability was made. An Invalid System Time warning appeared before the user profile loaded; RTC handling needs follow-up.
 
-![FreeCell in progress, with four occupied free cells after multiple moves](images/freecell-on-pi-zero-2-w.jpg)
+![Earlier FreeCell Game 1942 photograph, with four occupied free cells after multiple moves](images/freecell-on-pi-zero-2-w.jpg)
 
-*The game is already underway, not merely launched.*
+*Earlier gameplay photograph, separate from the command-prompt run. The game is already underway, not merely launched.*
 
 In prior ARM64 hardware proxy testing, P10 also passed a synthetic USB hub/keyboard/mouse movement, click and release probe; RTC status, double-fault, sparse high-LBA and FreeDOS regressions passed. These are proxy tests, distinct from the physical Windows session.

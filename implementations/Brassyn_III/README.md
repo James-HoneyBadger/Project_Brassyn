@@ -6,12 +6,19 @@ Brassyn III is a standalone, bare-metal ARM64 firmware that emulates an x86 PC l
 
 ## Physical demonstration — January 1, 2027
 
-| Windows 2000 command prompt | FreeCell in progress |
-| --- | --- |
-| <a href="docs/images/windows-2000-dir-on-pi-zero-2-w.webp"><img src="docs/images/windows-2000-dir-on-pi-zero-2-w.webp" width="400" alt="Windows 2000 command prompt displaying a successful directory listing on the physical Pi Zero 2 W"></a> | <a href="docs/images/freecell-on-pi-zero-2-w.jpg"><img src="docs/images/freecell-on-pi-zero-2-w.jpg" width="400" alt="FreeCell after multiple successful moves, with four occupied free cells on the physical Pi Zero 2 W"></a> |
-| Windows 2000 build 2195: `C:\>dir` returns a directory listing and returns to the prompt. | The FreeCell game is underway, with all four free cells occupied after actual card moves. |
+### Windows 2000 Command Prompt — directory listing
 
-These are owner photographs of physical hardware, not simulated screenshots. No USB thumb drive was attached during the command-prompt run; external USB mass-storage access is not qualified by this demonstration.
+[![Windows 2000 Command Prompt showing DIR on the guest C drive](docs/images/windows-2000-dir-on-pi-zero-2-w.webp)](docs/images/windows-2000-dir-on-pi-zero-2-w.webp)
+
+Windows 2000 build 2195: `C:\>dir` lists the guest C: drive and returns to the prompt. No USB thumb drive was attached during this run.
+
+### FreeCell — earlier gameplay photograph
+
+[![FreeCell Game 1942 in progress with four occupied free cells](docs/images/freecell-on-pi-zero-2-w.jpg)](docs/images/freecell-on-pi-zero-2-w.jpg)
+
+The separate photograph shows FreeCell Game #1942 after multiple successful card moves, with all four free cells occupied.
+
+Both photographs were taken by the owner on physical Raspberry Pi Zero 2 W hardware. External USB mass-storage access is not qualified by these demonstrations.
 
 ## What is it?
 
