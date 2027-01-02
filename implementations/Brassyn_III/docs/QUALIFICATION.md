@@ -38,6 +38,20 @@ A byte-for-byte comparison of each output directory with its verified standalone
 
 Only the kernel was compared directly with the developer preview. These checks did not include a new physical boot test.
 
+## Physical P10 USB hub test
+
+**PASS on January 1, 2027.** A Raspberry Pi Zero 2 W booted the rebuilt P10 firmware from a spare FAT32 card with a keyboard and mouse connected through the same USB hub. The card used the post-merge build from [537f417](https://github.com/James-HoneyBadger/Project_Brassyn/commit/537f4178b39d9c6c5d79c19025068a7b039965f1) and the [HID diagnostic](../guest/p10-hid-probe.asm). The diagnostic disk matched the preview’s `DOSDISK.IMG` byte for byte.
+
+After `P10 HID PROBE READY` appeared, the tester pressed **A**, moved the mouse, then pressed and released the left button. The display showed SeaBIOS `28aa4634-Brassyn-P10` and the following result.
+
+```text
+P10 HUB KBD MOUSE MOVE CLICK RELEASE PASS
+```
+
+<a href="images/p10-hid-pass.webp"><img src="images/p10-hid-pass.webp" width="480" alt="Pi Zero 2 W display showing the P10 keyboard and mouse probe PASS message"></a>
+
+This run tested the diagnostic guest. Combined keyboard and mouse input in Windows 2000 remains a separate test.
+
 ## Physical Raspberry Pi Zero 2 W results
 
 | Test | Result |
@@ -50,7 +64,8 @@ Only the kernel was compared directly with the developer preview. These checks d
 | Explorer Games folder window | Observed |
 | FreeCell launch, 52-card deal and multiple successful card moves | Observed |
 | Hardware discovery | Observed; completion not confirmed |
-| Full physical keyboard/hub qualification | Pending |
+| Keyboard and mouse through one USB hub, P10 diagnostic | [PASS](#physical-p10-usb-hub-test) |
+| Keyboard and mouse through one USB hub, Windows 2000 | Pending |
 | Graceful shutdown, repeat cold boot and guest write persistence | Pending |
 | Audio, networking, exhaustive stability and performance | Pending |
 
