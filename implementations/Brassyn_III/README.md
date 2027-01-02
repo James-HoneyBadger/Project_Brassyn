@@ -30,7 +30,7 @@ No Raspberry Pi OS, Linux host, remote desktop or host PC is required at runtime
 
 - Physical NT boot, graphical logon, Explorer desktop, Start menu and folder navigation: demonstrated.
 - Physical mouse movement, menu interaction and FreeCell card moves: demonstrated.
-- Keyboard and mouse through a USB hub: synthetic proxy qualification; physical combined HID testing remains pending.
+- **[Physical USB hub test passed](docs/QUALIFICATION.md#physical-p10-usb-hub-test)** on the Pi Zero 2 W. The P10 diagnostic detected the A key, mouse movement, left click and release with both devices connected. Testing both devices together in Windows 2000 is still pending.
 - Initial boot and hardware detection are very slow. An invalid system time warning remains to be investigated.
 - Stable reboot/shutdown, disk durability, comprehensive device coverage, sound, networking and performance tuning remain to be qualified.
 
