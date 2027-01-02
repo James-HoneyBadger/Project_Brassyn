@@ -83,7 +83,7 @@ The original photograph was supplied by the owner on January 1; the archived Web
 
 The photographs and video from the physical session establish visible progress and interaction. Initialization and rendering were unusually slow; no stopwatch benchmark or claim of general stability was made. An Invalid System Time warning appeared before the user profile loaded; RTC handling needs follow-up.
 
-![FreeCell Game 1942 after four successful moves with four occupied free cells](images/freecell-four-moves-on-pi-zero-2-w.jpeg)
+![FreeCell after four successful moves with four occupied free cells](images/freecell-four-moves-on-pi-zero-2-w.jpeg)
 
 *Original owner photograph after four moves, on a different physical Pi Zero 2 W with a black heatsink. The CMD run used the bare Pi Zero 2 W. The game is already underway, not merely launched.*
 

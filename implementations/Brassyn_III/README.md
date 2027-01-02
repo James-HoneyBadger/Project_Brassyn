@@ -14,9 +14,9 @@ Windows 2000 build 2195: `C:\>dir` lists the guest C: drive and returns to the p
 
 ### FreeCell — after four moves
 
-[![FreeCell Game 1942 after four moves with four occupied free cells](docs/images/freecell-four-moves-on-pi-zero-2-w.jpeg)](docs/images/freecell-four-moves-on-pi-zero-2-w.jpeg)
+[![FreeCell after four moves with four occupied free cells](docs/images/freecell-four-moves-on-pi-zero-2-w.jpeg)](docs/images/freecell-four-moves-on-pi-zero-2-w.jpeg)
 
-FreeCell Game #1942 after four successful moves, with all four free cells occupied, on the earlier Pi Zero 2 W with a black heatsink.
+FreeCell after four successful moves, with all four free cells occupied, on the earlier Pi Zero 2 W with a black heatsink.
 
 Both photographs were taken by the owner on two separate physical Raspberry Pi Zero 2 W units: the bare board for CMD and the heatsink-equipped board for FreeCell. External USB mass-storage access is not qualified by these demonstrations.
 
