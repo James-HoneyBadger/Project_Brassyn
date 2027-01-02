@@ -17,11 +17,26 @@ In the standalone repository on January 1, 2027, we ran `bash scripts/build-p10.
 
 The two manifests matched across hosts, including both SeaBIOS ROMs, the Pi boot files, configuration and license notices. The SHA-256 of each `SHA256SUMS` file was `d3669c9d8f5c3387cd8f908ff3d341e574f8d296147c4c06d6589bdd5f5d1309`.
 
-We repeated the build on both hosts from the unified Project_Brassyn root with `bash implementations/Brassyn_III/scripts/build-p10.sh`. Both runs verified all 19 files and reproduced the standalone manifest and kernel digests above.
+Before merging, we repeated the build on both hosts from the unified Project_Brassyn root with `bash implementations/Brassyn_III/scripts/build-p10.sh`. Both runs verified all 19 files and reproduced the standalone manifest and kernel digests above.
 
 The first standalone Linux build produced a kernel 16 bytes larger because Newlib archived its object files in a different order. The [build script](../scripts/build-p10.sh) now puts the linked members of `libm.a` and `libc.a` in the P10 reference order. The preview kernel checksum remains unchanged.
 
-Only the kernel was compared with the preview binary. The 19-file comparison was between the two fresh builds. Neither rebuilt kit was booted on hardware during this check.
+### Post-merge verification
+
+On January 1, 2027, after [PR #10](https://github.com/James-HoneyBadger/Project_Brassyn/pull/10) merged, we freshly cloned Project_Brassyn on each host. Both clones checked out [537f417](https://github.com/James-HoneyBadger/Project_Brassyn/commit/537f4178b39d9c6c5d79c19025068a7b039965f1). We ran the following command from each repository root with both cross-compilers at GCC 16.1.0.
+
+```sh
+bash implementations/Brassyn_III/scripts/build-p10.sh
+```
+
+| Host | Preview kernel | Standalone manifest | Git working tree after build |
+|---|---|---|---|
+| Grey-Jedi (macOS) | Exact match, 613,384 bytes | 19 of 19 passed | Clean |
+| DarkSide (Debian 13.5 under WSL2) | Exact match, 613,384 bytes | 19 of 19 passed | Clean |
+
+A byte-for-byte comparison of each output directory with its verified standalone build found no differences. Both builds reproduced the kernel and manifest digests above.
+
+Only the kernel was compared directly with the developer preview. These checks did not include a new physical boot test.
 
 ## Physical Raspberry Pi Zero 2 W results
 
