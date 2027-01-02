@@ -2,9 +2,16 @@
 
 **Windows 2000 Professional on a Raspberry Pi Zero 2 W — no Linux host.**
 
-Brassyn III is a standalone, bare-metal ARM64 firmware that emulates an x86 PC locally on the Raspberry Pi Zero 2 W. On January 1, 2027, it booted Windows 2000 Professional to the Explorer desktop, accepted physical mouse input, opened Windows Explorer and ran FreeCell. Multiple cards were successfully moved during gameplay.
+Brassyn III is a standalone, bare-metal ARM64 firmware that emulates an x86 PC locally on the Raspberry Pi Zero 2 W. On January 1, 2027, it booted Windows 2000 Professional to the Explorer desktop, accepted physical mouse input, opened Windows Explorer, ran FreeCell with multiple successful moves, and executed `DIR` in the Windows command prompt to list the guest's C: drive.
 
-![Windows 2000 FreeCell running on a physical Raspberry Pi Zero 2 W](docs/images/freecell-on-pi-zero-2-w.jpg)
+## Physical demonstration — January 1, 2027
+
+| Windows 2000 command prompt | FreeCell in progress |
+| --- | --- |
+| <a href="docs/images/windows-2000-dir-on-pi-zero-2-w.webp"><img src="docs/images/windows-2000-dir-on-pi-zero-2-w.webp" width="400" alt="Windows 2000 command prompt displaying a successful directory listing on the physical Pi Zero 2 W"></a> | <a href="docs/images/freecell-on-pi-zero-2-w.jpg"><img src="docs/images/freecell-on-pi-zero-2-w.jpg" width="400" alt="FreeCell after multiple successful moves, with four occupied free cells on the physical Pi Zero 2 W"></a> |
+| Windows 2000 build 2195: `C:\>dir` returns a directory listing and returns to the prompt. | The FreeCell game is underway, with all four free cells occupied after actual card moves. |
+
+These are owner photographs of physical hardware, not simulated screenshots. No USB thumb drive was attached during the command-prompt run; external USB mass-storage access is not qualified by this demonstration.
 
 ## What is it?
 
@@ -30,7 +37,8 @@ No Raspberry Pi OS, Linux host, remote desktop or host PC is required at runtime
 
 - Physical NT boot, graphical logon, Explorer desktop, Start menu and folder navigation: demonstrated.
 - Physical mouse movement, menu interaction and FreeCell card moves: demonstrated.
-- **[Physical USB hub test passed](docs/QUALIFICATION.md#physical-p10-usb-hub-test)** on the Pi Zero 2 W. The P10 diagnostic detected the A key, mouse movement, left click and release with both devices connected. Testing both devices together in Windows 2000 is still pending.
+- **[Windows 2000 CMD and guest C: drive directory listing: PASS](docs/QUALIFICATION.md#physical-windows-2000-command-prompt-test)**. No USB thumb drive was attached for this run.
+- **[Physical USB hub test passed](docs/QUALIFICATION.md#physical-p10-usb-hub-test)** on the Pi Zero 2 W. The P10 diagnostic detected the A key, mouse movement, left click and release with both devices connected. The Windows command-prompt run adds functional guest interaction; a dedicated combined keyboard/mouse Windows diagnostic remains to be recorded.
 - Initial boot and hardware detection are very slow. An invalid system time warning remains to be investigated.
 - Stable reboot/shutdown, disk durability, comprehensive device coverage, sound, networking and performance tuning remain to be qualified.
 

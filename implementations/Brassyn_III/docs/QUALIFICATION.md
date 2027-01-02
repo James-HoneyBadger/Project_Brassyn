@@ -50,7 +50,17 @@ P10 HUB KBD MOUSE MOVE CLICK RELEASE PASS
 
 <a href="images/p10-hid-pass.webp"><img src="images/p10-hid-pass.webp" width="480" alt="Pi Zero 2 W display showing the P10 keyboard and mouse probe PASS message"></a>
 
-This run tested the diagnostic guest. Combined keyboard and mouse input in Windows 2000 remains a separate test.
+This run tested the diagnostic guest. Windows 2000 command-prompt interaction was demonstrated separately below; a dedicated combined keyboard/mouse test under Windows remains a separate item.
+
+## Physical Windows 2000 command prompt test
+
+**PASS — January 1, 2027.** The owner photographed Windows 2000 running on a physical Raspberry Pi Zero 2 W with its desktop visible, a working Command Prompt window and a USB hub/mouse in the test setup. The console reports Microsoft Windows 2000 version 5.00.2195. At `C:\>`, `dir` successfully enumerated the root of the guest system volume, including Windows directories, then returned to the command prompt.
+
+<a href="images/windows-2000-dir-on-pi-zero-2-w.webp"><img src="images/windows-2000-dir-on-pi-zero-2-w.webp" width="480" alt="Physical Pi Zero 2 W running a Windows 2000 command prompt with a successful C drive directory listing"></a>
+
+The owner confirmed that no USB thumb drive was attached during this run. This is evidence of a working Windows command interpreter and guest virtual-disk reads, not evidence of external USB mass storage, guest writes or data persistence. The photograph does not independently identify the firmware checksum; the P10 diagnostic and build-integrity tests above provide the separate verified firmware evidence.
+
+The original photograph was supplied by the owner on January 1; the archived WebP is unchanged (SHA-256 `8c9096b75dda95aacfeb45283dfee1b834de68f8a90c7550e88bab0fd68074eb`). It is documentary evidence, not a distribution of the Windows guest or its applications. All existing release archives and original guest images remain unchanged.
 
 ## Physical Raspberry Pi Zero 2 W results
 
@@ -62,15 +72,19 @@ This run tested the diagnostic guest. Combined keyboard and mouse input in Windo
 | Interactive Explorer desktop, Start menu and cascading menus | Observed |
 | Physical USB mouse movement and clicks | Observed |
 | Explorer Games folder window | Observed |
-| FreeCell launch, 52-card deal and multiple successful card moves | Observed |
+| FreeCell launch, 52-card deal and multiple successful card moves | Observed; gameplay photograph below |
+| Windows 2000 Command Prompt and guest C: directory listing | [PASS](#physical-windows-2000-command-prompt-test) |
 | Hardware discovery | Observed; completion not confirmed |
 | Keyboard and mouse through one USB hub, P10 diagnostic | [PASS](#physical-p10-usb-hub-test) |
-| Keyboard and mouse through one USB hub, Windows 2000 | Pending |
+| Combined keyboard/mouse diagnostic under Windows 2000 | Pending dedicated test; interactive CMD and mouse demonstrations observed |
+| Physical external USB thumb drive access under Windows 2000 | Pending; no thumb drive in this run |
 | Graceful shutdown, repeat cold boot and guest write persistence | Pending |
 | Audio, networking, exhaustive stability and performance | Pending |
 
 The photographs and video from the physical session establish visible progress and interaction. Initialization and rendering were unusually slow; no stopwatch benchmark or claim of general stability was made. An Invalid System Time warning appeared before the user profile loaded; RTC handling needs follow-up.
 
-![FreeCell with four occupied free cells](images/freecell-on-pi-zero-2-w.jpg)
+![FreeCell in progress, with four occupied free cells after multiple moves](images/freecell-on-pi-zero-2-w.jpg)
+
+*The game is already underway, not merely launched.*
 
 In prior ARM64 hardware proxy testing, P10 also passed a synthetic USB hub/keyboard/mouse movement, click and release probe; RTC status, double-fault, sparse high-LBA and FreeDOS regressions passed. These are proxy tests, distinct from the physical Windows session.
